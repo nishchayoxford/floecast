@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091624">
+  <meta name="description" content="Explore Arctic buoy tracks and retrospective sea ice drift simulations in the FloeCast research atlas by Nishchay Tiwari.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FloeCast — Arctic Drift Atlas">
+  <meta property="og:description" content="Observed buoy tracks, physics-based sea ice hindcasts and their limits.">
+  <meta property="og:url" content="https://nishchayoxford.github.io/floecast/">
+  <meta property="og:image" content="https://nishchayoxford.github.io/floecast/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FloeCast title on a navy background with an Arctic polar stereographic map">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>FloeCast — Arctic Drift Atlas</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cartography.css">
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the drift explorer</a>
+<header class="masthead">
+  <div class="page mastline">
+    <a class="brand" href="./" aria-label="FloeCast home">
+      <img src="favicon.svg" alt="" width="33" height="33"><span>FloeCast<small>ARCTIC DRIFT ATLAS</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#explore">Explore</a><a href="#research">Research</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <section class="intro" aria-labelledby="intro-title">
+    <div>
+      <p class="eyebrow"><span class="rule"></span> Independent research <span class="bullet">/</span> Arctic sea ice dynamics</p>
+      <h1 id="intro-title">Predicting the motion<br>of <em>Arctic sea ice.</em></h1>
+    </div>
+    <div class="intro-side">
+      <p class="intro-copy">How well can a free-drift model follow an Arctic buoy? Compare observed tracks with physics-based and baseline hindcasts, and see where the paths diverge.</p>
+      <div class="intro-links">
+        <a class="button primary" href="#explore">Explore the map <span aria-hidden="true">↓</span></a>
+        <a class="quiet" href="#research">View research <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="explorer" id="explore" aria-labelledby="explore-title">
+    <div class="section-rail">
+      <div class="rail-title"><span class="plate-index">01</span><h2 id="explore-title">Drift explorer</h2></div>
+      <span class="badge">Retrospective hindcasts</span>
+    </div>
+    <div class="instrument">
+      <div class="map-col">
+        <div id="map-frame" class="map-frame" tabindex="0" role="region" aria-label="Arctic polar map" aria-describedby="map-help">
+          <img id="fallback" class="fallback" src="assets/polar-plate.svg" alt="Polar stereographic overview of the Arctic, with land, coastlines and a coordinate grid.">
+          <svg id="map" class="map" aria-hidden="true" focusable="false" hidden></svg>
+          <div class="map-caption"><span id="view-mode">ARCTIC OVERVIEW</span><strong id="map-location">Arctic Ocean</strong></div>
+          <div class="map-buttons" aria-label="Map view controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in" data-atlas disabled>+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out" data-atlas disabled>−</button>
+            <button type="button" id="overview" aria-label="Reset to Arctic overview" title="Reset to Arctic overview" data-atlas disabled>◎</button>
+            <button type="button" id="case-view" aria-label="Zoom to selected case" title="Zoom to selected case" data-track disabled>⌖</button>
+          </div>
+          <div class="map-tip" id="map-tip" hidden></div>
+          <div class="cartouche"><div id="scale" hidden><span id="scale-label"></span><i></i></div><span>WGS 84 / EPSG:3413</span></div>
+          <ul class="map-key" id="map-key" aria-label="Map marker key" hidden>
+            <li><i class="initial-key"></i> Start</li><li><i></i> Observed endpoint</li><li><i class="pred-key"></i> Model endpoint</li>
+          </ul>
+          <p id="map-help" class="sr-only">Use arrow keys to pan, plus or minus to zoom, and Home to reset to the Arctic overview. Use the time slider and frame readout to inspect positions without a pointer.</p>
+        </div>
+        <div class="map-under"><span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Made with Natural Earth</a> · 1:50m</span><span>Not for navigation or operational decisions</span></div>
+        <div class="playback">
+          <button id="play" class="play" type="button" data-track disabled><span aria-hidden="true">▶</span> Play</button>
+          <label class="slider"><span>Elapsed time</span><input id="lead" type="range" min="0" max="72" value="0" data-track disabled><output id="lead-readout" for="lead">—</output></label>
+          <label class="rate"><span>Playback rate</span><select id="rate" data-track disabled><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="0.5">0.5×</option></select></label>
+        </div>
+      </div>
+      <aside class="console" aria-labelledby="console-title">
+        <div class="console-head"><p class="eyebrow">Case controls</p><h3 id="console-title">Hindcast setup</h3><p id="case-meta" class="console-note" role="status">Loading study results…</p><noscript><p class="console-note">Enable JavaScript to explore tracks and metrics. The Arctic overview is available without it.</p></noscript></div>
+        <div class="fields">
+          <label>Evaluation period<select id="period" data-results disabled><option>Unavailable</option></select></label>
+          <label>Buoy<select id="buoy" data-results disabled><option>Unavailable</option></select></label>
+          <label class="wide">Initialisation (UTC)<select id="case" data-results disabled><option>Unavailable</option></select></label>
+          <label class="wide">Compare model<select id="model" data-track disabled><option>Unavailable</option></select></label>
+        </div>
+        <fieldset id="horizons" class="horizons" disabled><legend>Endpoint horizon</legend><div id="horizon-options" class="segmented"><span>—</span></div></fieldset>
+        <fieldset class="layers" aria-describedby="availability"><legend>Map layers</legend>
+          <label><input type="checkbox" id="observed" data-track checked disabled><i class="swatch obs"></i> Observed track</label>
+          <label><input type="checkbox" id="persistence" data-track checked disabled><i class="swatch persistence"></i> Persistence</label>
+          <label><input type="checkbox" id="comparison" data-track checked disabled><i class="swatch dynamic" id="model-swatch"></i> Selected model</label>
+          <label><input type="checkbox" id="winds" disabled><i class="swatch wind"></i> 10 m wind</label>
+          <label><input type="checkbox" id="sic" disabled><i class="swatch sic"></i> Ice concentration</label>
+          <label><input type="checkbox" id="ensemble" disabled><i class="swatch ensemble"></i> Ensemble spread</label>
+        </fieldset>
+        <p class="console-note layer-note" id="availability">Layers depend on the selected case. No ocean current observations are shown.</p>
+      </aside>
+    </div>
+    <div class="stat-strip" id="study-stats" aria-label="Study inventory" hidden></div>
+    <div class="evidence-grid">
+      <section class="panel" aria-labelledby="trace-title">
+        <div class="panel-top"><div><p class="eyebrow">Selected case</p><h3 id="trace-title">Along the track</h3></div><label>Time-series metric<select id="trace-metric" data-track disabled><option value="error_km">Position error</option><option value="drift_speed_ms">Net drift speed</option><option value="wind">10 m wind speed</option><option value="sic">Ice concentration</option></select></label></div>
+        <div class="chart" id="trace-chart"><p class="empty">Hourly tracks appear when a case is loaded.</p></div>
+        <p class="footnote" id="trace-caption">The timeline and plot use elapsed hours from the observed initial position.</p>
+      </section>
+      <section class="panel readout" aria-labelledby="frame-title">
+        <div class="panel-top"><div><p class="eyebrow">Frame readout</p><h3 id="frame-title">Position at lead</h3></div><span id="frame-tag" class="panel-tag">—</span></div>
+        <div id="frame-content"><p class="empty">Select an initialisation to inspect the observed and model positions.</p></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="research" aria-labelledby="research-title" class="research">
+    <div class="section-rail"><div class="rail-title"><span class="plate-index">02</span><h2 id="research-title">Research notes</h2></div><span class="rail-note">Methods &amp; evidence</span></div>
+    <div class="editorial"><h3>What moves the ice?</h3><div><p>Wind acts on the exposed ice; water resists relative motion below it. Earth’s rotation turns the moving floe, and contact with neighbouring ice can change its response. A model that follows one floe without internal ice stress cannot represent those interactions.</p><p>FloeCast tests whether adding this simplified physics helps over matched hindcasts. Persistence extrapolates a velocity estimated before initialisation. Wind-driven runs use archived atmospheric conditions during the prediction window, so this comparison does not measure operational forecast skill.</p></div></div>
+    <div class="research-grid">
+      <section class="panel" aria-labelledby="dataset-title">
+        <div class="panel-top"><div><p class="eyebrow">01 / Observations</p><h3 id="dataset-title">Buoys &amp; forcing</h3></div></div>
+        <label class="data-tool">Deployment group<select id="campaign" data-results disabled><option>Unavailable</option></select></label>
+        <div id="campaign-data"><p class="empty">Campaign coverage and QC counts are displayed from study exports.</p></div>
+        <p class="footnote">Wind and supported ice concentration are collocated from WeatherBench 2 ERA5. The coarse reanalysis concentration is not independent evidence of ice attachment.</p>
+      </section>
+      <section class="panel" aria-labelledby="force-title">
+        <div class="panel-top"><div><p class="eyebrow">02 / Momentum balance</p><h3 id="force-title">Forces on a floe</h3></div><span class="panel-tag">Schematic</span></div>
+        <div class="force-figure" id="force-figure">
+          <svg viewBox="0 0 410 200" role="img" aria-labelledby="force-svg-title force-svg-desc">
+            <title id="force-svg-title">Conceptual free-drift force balance</title><desc id="force-svg-desc">Atmospheric drag, water drag, Coriolis acceleration and ice velocity radiate from a floe. Directions are illustrative and change with the wind control.</desc>
+            <defs><marker id="arrow-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#83e1e7"/></marker><marker id="arrow-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8fa8bd"/></marker><marker id="arrow-coriolis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e3b476"/></marker><marker id="arrow-motion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#edf6fa"/></marker></defs>
+            <g fill="none" stroke="#324b5d"><circle cx="205" cy="100" r="80"/><circle cx="205" cy="100" r="55" stroke-dasharray="2 5"/><path d="M205 10V190M115 100H295"/></g>
+            <path d="M179 91L192 77L216 79L232 94L224 118L198 126L178 110Z" fill="#294757" stroke="#789ead"/>
+            <g id="force-arrows" fill="none" stroke-width="2.5"><line data-vector="air" x1="205" y1="100" x2="205" y2="25" stroke="#83e1e7" marker-end="url(#arrow-air)"/><line data-vector="water" x1="205" y1="100" x2="173" y2="159" stroke="#8fa8bd" marker-end="url(#arrow-water)"/><line data-vector="coriolis" x1="205" y1="100" x2="269" y2="135" stroke="#e3b476" marker-end="url(#arrow-coriolis)"/><line data-vector="motion" x1="205" y1="100" x2="232" y2="50" stroke="#edf6fa" stroke-dasharray="4 4" marker-end="url(#arrow-motion)"/></g>
+            <text x="310" y="46">N ↑</text><text x="310" y="67">E →</text>
+          </svg>
+          <ul class="force-key"><li class="force-air">Atmospheric drag</li><li class="force-water">Water drag</li><li class="force-coriolis">Coriolis acceleration</li><li class="force-motion">Ice motion (dashed)</li></ul>
+        </div>
+        <label class="slider force-slider"><span>Wind toward (° clockwise from N)</span><input type="range" id="wind-direction" min="0" max="359" value="0"><output id="direction-readout" for="wind-direction">0°</output></label>
+        <p class="footnote">Educational schematic, not a model run. Arrow lengths are not comparable physical magnitudes. Water drag opposes ice motion in the zero-current scenario.</p>
+        <div class="equation">
+          <math display="block" aria-label="Mass per unit area times the ice acceleration plus the Coriolis term equals atmospheric stress plus ocean stress.">
+            <msub><mi>m</mi><mi>i</mi></msub><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>+</mo>
+            <msub><mi>m</mi><mi>i</mi></msub><mi>f</mi><mi mathvariant="bold">k</mi><mo>×</mo><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub><mo>=</mo>
+            <msub><mi mathvariant="bold">τ</mi><mtext>air</mtext></msub><mo>+</mo><msub><mi mathvariant="bold">τ</mi><mtext>ocean</mtext></msub>
+          </math>
+        </div>
+      </section>
+    </div>
+    <div class="editorial methods"><h3>From position to error</h3><div><ol><li><strong>Initialise</strong> from a quality-controlled GPS fix and use strictly preceding positions for the persistence velocity.</li><li><strong>Integrate</strong> a single floe in local east and north components; compare it with stationary, persistence and two wind-response models.</li><li><strong>Verify</strong> the endpoint against a matched observation using WGS 84 geodesic distance. Treat co-deployed buoys and nearby initialisations as dependent.</li></ol><p>The technical report documents numerical convergence, the skill definition and the calibration/evaluation split. Ice stress and sea-surface slope are omitted; zero imposed ocean current is a modelling assumption.</p><p class="footnote" id="resolved-settings" hidden></p></div></div>
+  </section>
+
+  <section id="results" aria-labelledby="results-title" class="research">
+    <div class="section-rail"><div class="rail-title"><span class="plate-index">03</span><h2 id="results-title">Model comparison</h2></div><span class="rail-note">Matched evaluation</span></div>
+    <section class="panel comparison-panel" aria-labelledby="comparison-title">
+      <div class="panel-top"><div><p class="eyebrow">Endpoint verification</p><h3 id="comparison-title">Error across lead times</h3></div><div class="compare-controls">
+        <label>Sample<select id="eval-split" data-results disabled><option>Unavailable</option></select></label>
+        <label>Metric<select id="eval-metric" data-results disabled><option value="rmse_km">Endpoint RMSE</option><option value="median_km">Median endpoint error</option><option value="p90_km">90th percentile error</option><option value="skill_rmse">Skill vs persistence</option><option value="speed_bias_ms">Net speed bias</option><option value="heading_rmse_deg">Heading RMSE</option><option value="distribution">Endpoint error distribution</option><option value="velocity">Observed vs predicted net speed</option><option value="heading">Heading error distribution</option></select></label>
+        <label id="eval-h-wrap" hidden>Lead<select id="eval-h"></select></label>
+      </div></div>
+      <div class="chart" id="summary-chart"><p class="empty">Comparison plots require matched study results.</p></div>
+      <p class="footnote" id="summary-caption">All models are evaluated on the same cases within a split.</p>
+      <details id="metrics-details" hidden><summary>View chart values</summary><div id="metrics-table"></div></details>
+    </section>
+    <div class="research-grid">
+      <section class="panel" aria-labelledby="regime-title"><div class="panel-top"><div><p class="eyebrow">Stratified error</p><h3 id="regime-title">Conditions &amp; limits</h3></div></div><label class="data-tool" id="regime-control" hidden>Regime axis<select id="regime-axis"></select></label><div id="regime-data"><p class="empty">Supported regime totals appear when available.</p></div><p class="footnote">Regime subsets do not establish a causal effect of the atmospheric or ice conditions.</p></section>
+      <section class="panel" aria-labelledby="uncertainty-title"><div class="panel-top"><div><p class="eyebrow">Uncertainty</p><h3 id="uncertainty-title">Spread is not skill</h3></div></div><div id="uncertainty-data"><p class="empty">No ensemble diagnostic loaded.</p></div><p class="footnote">Parameter spread, model structural error, numerical error and uncertainty in sampled performance are distinct. Ensemble spread is not a calibrated probability forecast.</p></section>
+    </div>
+    <div class="editorial findings"><h3>What the runs show</h3><div><p id="findings">Study conclusions are populated from the matched result tables, not illustrative metrics.</p><div id="satellite-note" class="audit-note" hidden></div><div id="case-studies"></div></div></div>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-title" class="research">
+    <div class="section-rail"><div class="rail-title"><span class="plate-index">04</span><h2 id="sources-title">Reproduce &amp; cite</h2></div><span class="rail-note">Data · code · methods</span></div>
+    <div class="editorial"><h3>Follow the evidence</h3><div>
+      <p>The repository contains the model configuration, numerical methods, data acquisition and scientific references. The downloadable evidence pack contains derived results and their checksums, not raw forcing or GPS files.</p>
+      <div class="source-buttons"><a class="button primary" href="https://github.com/nishchayoxford/floecast">GitHub repository ↗</a><a class="button" href="reports/technical_report.pdf" id="report" download hidden>Download technical report PDF ↓</a><a class="button" href="data/floecast-results.zip" id="data-download" download hidden>Download result tables ↓</a></div>
+      <p><a href="https://github.com/nishchayoxford/floecast/blob/main/configs/study.toml">Study configuration</a> · <a href="https://github.com/nishchayoxford/floecast/tree/main/data">Data provenance and reproduction</a> · <a href="ATTRIBUTION.txt">Attribution and reuse</a> · <a href="LICENSE">Software licence</a></p>
+      <ul class="source-list"><li>Bliss et al., <a href="https://arcticdata.io/catalog/view/doi:10.18739/A21N7XP19">MOSAiC Distributed Network buoy tracks</a>, Arctic Data Center (CC BY 4.0).</li><li>Hendricks et al., IceBird buoy tracks: <a href="https://doi.pangaea.de/10.1594/PANGAEA.936083">2019C29</a>, <a href="https://doi.pangaea.de/10.1594/PANGAEA.905709">2019C30</a>, <a href="https://doi.pangaea.de/10.1594/PANGAEA.905710">2019C31</a>, PANGAEA (CC BY 4.0).</li><li><a href="https://weatherbench2.readthedocs.io/en/latest/data-guide.html">WeatherBench 2 ERA5</a>. Contains modified Copernicus Climate Change Service information (2019–2020). Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information or data it contains.</li><li>Arctic basemap made with <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth public-domain vector data</a>.</li></ul>
+      <p class="footnote">AI-assisted development supported software implementation, data processing, documentation and scientific visualisation. The public methods, provenance and validation procedures are provided for independent verification.</p>
+    </div></div>
+    <div class="editorial researcher"><h3>Nishchay Tiwari</h3><p>Independent researcher with a background in computational fluid dynamics, multiphase flows, coastal hydrodynamics and numerical modelling.</p></div>
+  </section>
+</main>
+<footer class="page footer"><span>FLOECAST / INDEPENDENT RESEARCH</span><a href="#explore">Return to explorer ↑</a></footer>
+</body>
+</html>
