@@ -33,7 +33,7 @@ function project(lon,lat) {
   const rho=a*m*t(lat*radians)/t(standard), lam=(lon+45)*radians;
   return [rho*Math.sin(lam),rho*Math.cos(lam)];
 }
-const fileTypes={'.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.pdf':'application/pdf','.zip':'application/zip','.txt':'text/plain'};
+const fileTypes={'.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.mp4':'video/mp4','.pdf':'application/pdf','.zip':'application/zip','.txt':'text/plain'};
 function serverFor(root){return createServer((req,res)=>{
   const prefix='/floecast/', path=new URL(req.url,'http://127.0.0.1').pathname;
   if(!path.startsWith(prefix)){res.writeHead(404);res.end();return;}
@@ -100,7 +100,7 @@ async function run(){
     assert.equal(persisted.counts.initialisations,run.n_initialisations);
     assert.equal(persisted.cases.length,run.n_heldout_cases);
     assert.equal(persisted.counts.paired,run.n_valid_model_comparisons);
-    const linkPaths=['data/floecast-results.zip','ATTRIBUTION.txt','assets/social-card.png',...(buildStatus.report?['reports/technical_report.pdf']:[])];
+    const linkPaths=['data/floecast-results.zip','ATTRIBUTION.txt','assets/social-card.png','assets/drift-preview.mp4','assets/drift-preview.png',...(buildStatus.report?['reports/technical_report.pdf']:[])];
     const caseObj=persisted.cases.find(c=>c.case_id===station);
     const ensembleObj=persisted.cases.find(c=>c.case_id===ensembleCase);
     const receipts=[];
@@ -208,6 +208,22 @@ async function run(){
       await outputScreenshot(page,evidence,`${width}-research`,'#research');
       await outputScreenshot(page,evidence,`${width}-results`,'#results');
       await outputScreenshot(page,evidence,`${width}-sources`,'#sources');
+      if(width===1440||width===390) {
+        await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Contact',exact:true}).click();
+        assert.equal(new URL(page.url()).hash,'#contact');
+        assert.equal(await page.locator('#contact').getByRole('link',{name:'GitHub profile'}).getAttribute('href'),'https://github.com/nishchayoxford');
+        assert.equal(await page.locator('#contact').getByRole('link',{name:'Ask a project question'}).getAttribute('href'),'https://github.com/nishchayoxford/floecast/issues');
+        await outputScreenshot(page,evidence,`${width}-contact`,'#contact');
+        await page.locator('#drift-film summary').click();
+        const video=page.locator('#drift-film video');
+        assert.equal(await video.isVisible(),true);
+        assert.equal(await video.evaluate(el=>el.controls&&el.paused&&!el.autoplay),true);
+        await video.focus(); await page.keyboard.press('Space');
+        await page.waitForFunction(()=>{const el=document.querySelector('#drift-film video');return el.videoWidth>0&&el.currentTime>.3;});
+        await video.evaluate(el=>el.pause());
+        await outputScreenshot(page,evidence,`${width}-video`,'#drift-film');
+        await page.locator('#drift-film summary').click();
+      }
       for(const path of linkPaths) {
         const response=await context.request.get(new URL(path,url).href);
         assert.ok(response.ok(),path);

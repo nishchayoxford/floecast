@@ -470,6 +470,9 @@ def build(output, results, *, report=None, pending=False, observation_qc=None, u
             raise ValueError("The Open Graph PNG is missing")
         write_json(product / "assets/atlas.json", atlas)
         write_json(product / "data/status.json", {"state": "pending" if pending else "ready", "report": report is not None})
+        if not pending:
+            for name in ("drift-preview.mp4", "drift-preview.png"):
+                shutil.copyfile(ROOT / "docs/assets" / name, product / "assets" / name)
         if report is not None:
             (product / "reports").mkdir()
             shutil.copyfile(report, product / "reports/technical_report.pdf")

@@ -593,6 +593,13 @@ function setResults(data) {
   opt($('eval-split'),splits.map(s=>[s,splitName(s)]),'temporal_test');
   opt($('eval-h'),data.horizons.map(h=>[h,h+' h']),72);
   enable('[data-results]',true); $('data-download').hidden=false;
+  const film=$('drift-film'); film.hidden=false;
+  film.addEventListener('toggle',()=>{
+    if(!film.open) return;
+    const video=film.querySelector('video'), source=video.querySelector('source');
+    if(source.hasAttribute('src')) return;
+    video.poster=video.dataset.poster; source.src=source.dataset.src; video.load();
+  });
   renderCampaign(); renderFindings(); renderRegimes(); renderUncertainty(); void renderSummary();
   const chosen=data.cases.find(row=>row.split==='temporal_test') || data.cases[0];
   return chooseCase(chosen,false);

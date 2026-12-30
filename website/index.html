@@ -28,7 +28,7 @@
       <img src="favicon.svg" alt="" width="33" height="33"><span>FloeCast<small>ARCTIC DRIFT ATLAS</small></span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="#explore">Explore</a><a href="#research">Research</a><a href="#sources">Sources</a>
+      <a href="#explore">Explore</a><a href="#research">Research</a><a href="#sources">Sources</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -160,6 +160,13 @@
       <div class="chart" id="summary-chart"><p class="empty">Comparison plots require matched study results.</p></div>
       <p class="footnote" id="summary-caption">All models are evaluated on the same cases within a split.</p>
       <details id="metrics-details" hidden><summary>View chart values</summary><div id="metrics-table"></div></details>
+      <details id="drift-film" hidden>
+        <summary>Watch a 72-hour drift comparison</summary>
+        <video controls playsinline preload="none" width="900" height="360" style="display:block;max-width:100%;height:auto" data-poster="assets/drift-preview.png" aria-label="Silent video of observed and simulated sea ice drift" aria-describedby="drift-film-caption">
+          <source data-src="assets/drift-preview.mp4" type="video/mp4">
+        </video>
+        <p class="footnote" id="drift-film-caption">One held-out MOSAiC buoy, April 2020. The GPS track, persistence baseline and two ERA5-forced simulations start together and advance in three-hour steps. Calibrated wind ends closer to the GPS endpoint than persistence in this example. See the chart above for performance across all held-out cases. <a href="assets/drift-preview.mp4" download>Download the video (MP4)</a>.</p>
+      </details>
     </section>
     <div class="research-grid">
       <section class="panel" aria-labelledby="regime-title"><div class="panel-top"><div><p class="eyebrow">Stratified error</p><h3 id="regime-title">Conditions &amp; limits</h3></div></div><label class="data-tool" id="regime-control" hidden>Regime axis<select id="regime-axis"></select></label><div id="regime-data"><p class="empty">Supported regime totals appear when available.</p></div><p class="footnote">Regime subsets do not establish a causal effect of the atmospheric or ice conditions.</p></section>
@@ -177,7 +184,14 @@
       <ul class="source-list"><li>Bliss et al., <a href="https://arcticdata.io/catalog/view/doi:10.18739/A21N7XP19">MOSAiC Distributed Network buoy tracks</a>, Arctic Data Center (CC BY 4.0).</li><li>Hendricks et al., IceBird buoy tracks: <a href="https://doi.pangaea.de/10.1594/PANGAEA.936083">2019C29</a>, <a href="https://doi.pangaea.de/10.1594/PANGAEA.905709">2019C30</a>, <a href="https://doi.pangaea.de/10.1594/PANGAEA.905710">2019C31</a>, PANGAEA (CC BY 4.0).</li><li><a href="https://weatherbench2.readthedocs.io/en/latest/data-guide.html">WeatherBench 2 ERA5</a>. Contains modified Copernicus Climate Change Service information (2019–2020). Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information or data it contains.</li><li>Arctic basemap made with <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth public-domain vector data</a>.</li></ul>
       <p class="footnote">AI-assisted development supported software implementation, data processing, documentation and scientific visualisation. The public methods, provenance and validation procedures are provided for independent verification.</p>
     </div></div>
-    <div class="editorial researcher"><h3>Nishchay Tiwari</h3><p>Independent researcher with a background in computational fluid dynamics, multiphase flows, coastal hydrodynamics and numerical modelling.</p></div>
+    <div class="editorial researcher" id="contact">
+      <div><p class="eyebrow">Researcher &amp; contact</p><h3>Nishchay Tiwari</h3></div>
+      <div>
+        <p>Independent researcher with an MSc in Aeronautical Engineering and doctoral research in multiphase computational fluid dynamics, coastal hydrodynamics, and sediment scour under waves and currents. FloeCast applies that background in physics-based modelling and validation to Arctic sea ice drift.</p>
+        <div class="source-buttons"><a class="button" href="https://github.com/nishchayoxford">GitHub profile ↗</a><a class="button" href="https://github.com/nishchayoxford/floecast/issues">Ask a project question ↗</a></div>
+        <p class="footnote">Project questions and reproduction reports on GitHub are public.</p>
+      </div>
+    </div>
   </section>
 </main>
 <footer class="page footer"><span>FLOECAST / INDEPENDENT RESEARCH</span><a href="#explore">Return to explorer ↑</a></footer>

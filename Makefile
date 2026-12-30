@@ -4,7 +4,7 @@ PY = $(UV) run --no-sync python
 THREADS = OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 SITE_OUT ?= build/site/floecast
 
-.PHONY: install test demo fetch hindcast satellite uncertainty model-replay reproduce report website
+.PHONY: install test demo fetch hindcast satellite uncertainty model-replay reproduce report website preview-media
 
 install:
 	$(UV) sync --locked --extra test --extra figures --extra satellite
@@ -36,6 +36,11 @@ report:
 
 website:
 	$(PY) scripts/build_website.py --require-report --output "$(SITE_OUT)"
+
+preview-media:
+	$(PY) scripts/preview_animation.py
+	ffmpeg -loglevel error -y -ignore_loop 1 -i docs/assets/drift-preview.gif -vf 'setpts=3*PTS,fps=25,tpad=stop_mode=clone:stop_duration=1' -map_metadata -1 -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart docs/assets/drift-preview.mp4
+	ffmpeg -loglevel error -y -ignore_loop 1 -i docs/assets/drift-preview.gif -frames:v 1 -update 1 docs/assets/drift-preview.png
 
 reproduce: model-replay
 	$(MAKE) uncertainty

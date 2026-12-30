@@ -22,6 +22,7 @@ The report build receipt must accompany the PDF and match its bytes and study in
 - `data/tracks/{asset}.json`: case-local hourly arrays, ordered by lead index, with field order in `track_columns`. Missing forcing/skipped quantities are JSON null. Paired official endpoints are stored separately. Optional dynamic ensembles and p90 geodesic radial regions only appear on supported cases and lead times. The map does not invent ocean current data or paint a continuous ice-concentration field.
 - `data/distributions/{split}.json`: matched endpoint values loaded only for a distribution or scatter plot; entries contain endpoint error, observed net speed, predicted net speed and signed heading error. No unavailable headings are interpolated.
 - `data/floecast-results.zip`: audited derived CSVs and a checksum inventory. Dataset credits and reuse conditions are in `ATTRIBUTION.txt`. The archive does not contain private source paths, or raw forcing or GPS files.
+- `assets/drift-preview.mp4` and `.png`: a silent, user-started clip and first-frame poster from the same held-out buoy shown in the README animation. `make preview-media` regenerates these assets from the completed trajectories using FFmpeg with `libx264`. Ordinary site builds copy the bundled assets and do not need FFmpeg.
 
 ## Browser acceptance
 

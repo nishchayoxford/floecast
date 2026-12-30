@@ -106,6 +106,17 @@ def test_staged_site_includes_original_code_permission_notice(tmp_path):
     assert (output / 'LICENSE').read_bytes() == (ROOT / 'LICENSE').read_bytes()
 
 
+def test_staged_site_exposes_only_public_contact_channels(tmp_path):
+    output = tmp_path / 'preview'
+    builder().build(output, tmp_path / 'unused', pending=True)
+    page = (output / 'index.html').read_text(encoding='utf-8')
+    assert 'href="#contact"' in page and 'id="contact"' in page
+    assert 'Nishchay Tiwari' in page and 'MSc in Aeronautical Engineering' in page
+    assert 'href="https://github.com/nishchayoxford"' in page
+    assert 'href="https://github.com/nishchayoxford/floecast/issues"' in page
+    assert 'mailto:' not in page and 'tel:' not in page
+
+
 def test_report_receipt_binds_pdf_and_complete_inputs(producer, tmp_path):
     site = builder()
     report = tmp_path / 'fixture.pdf'
