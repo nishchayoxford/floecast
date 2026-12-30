@@ -1,0 +1,75 @@
+name: Verify and publish atlas
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_commit:
+        description: Reviewed full commit SHA at the tip of gh-pages
+        required: true
+        type: string
+      publish:
+        description: Deploy after verification (requires Pages in GitHub Actions mode)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the reviewed static tree, report and media
+        shell: bash
+        env:
+          REVIEWED: ${{ inputs.site_commit }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 origin refs/heads/gh-pages
+          test "$(git rev-parse FETCH_HEAD)" = "$REVIEWED"
+          mkdir _site
+          git archive "$REVIEWED" | tar -x -C _site
+          test -z "$(find _site -type l -print -quit)"
+          for file in index.html explorer.js style.css cartography.css; do
+            cmp "website/$file" "_site/$file"
+          done
+          for file in LICENSE reports/technical_report.pdf reports/technical_report.manifest.json; do
+            cmp "$file" "_site/$file"
+          done
+          for file in drift-preview.mp4 drift-preview.png; do
+            cmp "docs/assets/$file" "_site/assets/$file"
+          done
+          test -s _site/data/floecast-results.zip
+          test -s _site/data/research.json
+          grep -Eq '"state"[[:space:]]*:[[:space:]]*"ready"' _site/data/status.json
+          grep -Eq '"report"[[:space:]]*:[[:space:]]*true' _site/data/status.json
+          git log -1 --format='Verified atlas commit %H, tree %T' "$REVIEWED"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    needs: package
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish verified atlas
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
