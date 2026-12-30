@@ -369,12 +369,13 @@ def supplementary(directory, source, fixture, cases, wide, meta):
     table(directory, 'sensitivity_rows', [(label[k], *(physical_fmt(shifts.loc[k, s]) for s in TESTS)) for k in label])
     supported, unknown = summary['supported_ice'], summary['missing']
     sat_text = []
-    for name, row in [('satellite-supported', supported), ('unknown', unknown)]:
+    for name, row in [('with complete satellite coverage', supported), ('with gaps in satellite coverage', unknown)]:
         if row[0]:
             relation = ('is smaller than' if float(row[3]) < float(row[2]) else
                         'is larger than' if float(row[3]) > float(row[2]) else 'matches')
-            sat_text.append(f'In {name} windows, calibrated-wind 72 h RMSE {relation} persistence RMSE.')
-    sat_note = (' The audit classified no supported values below the threshold in a retained window.'
+            sat_text.append(f'For the {row[0]} windows {name}, the 72 h RMSE for calibrated wind '
+                            f'({row[3]} km) {relation} that for persistence ({row[2]} km).')
+    sat_note = (' No valid satellite sample fell below the ice threshold.'
                 if not summary['probable_open'][0] else '')
     hit_rows = [r for r in coverage_rows if r[1] == 72]
     return {'Supplementary': 1, 'SatelliteFiles': len(satellite['inputs']), 'EnsembleMembers': um['members'],
@@ -418,6 +419,8 @@ def build_products(directory, source, config, fixture, data):
         model, row = best(metrics, run)
         vals.update({f'{tag}Best': model, f'{tag}BestError': number(row.rmse_km),
                      f'{tag}BestSkill': number(row.skill_rmse, 2, True), f'{tag}N': int(row.n)})
+        vals[f'{tag}Persistence'] = number(metrics.loc[(run, 'persistence', 72), 'rmse_km'])
+        vals[f'{tag}Calibrated'] = number(metrics.loc[(run, 'wind_calibrated', 72), 'rmse_km'])
     table(directory, 'qc_rows', [(campaign, *(f'{qc[key][field]:,}' for field in
           ('buoys', 'source_rows', 'outside_window', 'rejected_rows', 'retained_rows', 'segments')))
           for key, campaign in [('mosaic', 'MOSAiC'), ('icebird', 'IceBird')]])
@@ -460,14 +463,14 @@ def build_products(directory, source, config, fixture, data):
     e = 'external_test'
     vals['RunReading'] = ' '.join(msg for ok, msg in [
         (all(score(t,m,72,'rmse_km') < score(t,p,72,'rmse_km') for m in wind),
-         'At 72 h all three wind-driven branches improve MOSAiC RMSE relative to persistence.'),
+         'All three wind-driven models reduced the 72 h RMSE relative to persistence on MOSAiC.'),
         (score(t,'dynamic',72,'rmse_km') >= score(t,'wind_calibrated',72,'rmse_km'),
-         'The dynamic branch does not improve 72 h MOSAiC RMSE over calibrated wind.'),
+         'Including inertia and Coriolis acceleration did not reduce it further than the calibrated wind law.'),
         (all(score(e,p,24,'rmse_km') < score(e,m,24,'rmse_km') for m in wind),
-         'IceBird persistence beats the wind-driven branches at 24 h.'),
+         'On IceBird, persistence had a lower RMSE than any wind-driven model at 24 h.'),
         (all(score(e,m,72,'rmse_km') < score(e,p,72,'rmse_km') and
              all(score(e,m,72,k) > score(e,p,72,k) for k in ('median_km','p95_km')) for m in wind),
-         'Their small IceBird 72 h RMSE advantage does not extend to the median or P95.') ] if ok)
+         'At 72 h the wind-driven models had slightly lower RMSE, but persistence still had the smaller median and 95th-percentile errors.') ] if ok)
     lo, hi = interval_columns(blocks)
     interval = []
     for s in TESTS:
@@ -478,6 +481,9 @@ def build_products(directory, source, config, fixture, data):
                 a, z = row[lo], row[hi]
                 require(not (np.isfinite(a) and np.isfinite(z)) or a <= z, 'Reversed skill interval')
                 cells.append(f'{number(a,2,True)} to {number(z,2,True)}')
+            if m == 'wind_calibrated':
+                tag = 'Temporal' if s == 'temporal_test' else 'External'
+                vals[f'{tag}CalibratedInterval'] = cells[0]
             interval.append((TESTS[s].split()[0], LABELS[m], *cells))
     table(directory, 'interval_rows', interval)
     reg = regimes[(regimes.split.isin(TESTS)) & (regimes.model == 'wind_calibrated') & (regimes.horizon_h == 72)]

@@ -93,6 +93,10 @@ def test_integrated_generator_checks_claims_and_makes_vector_figures(tmp_path):
     assert r'\newcommand{\FitAlpha}{1.35}' in tex
     assert r'\newcommand{\TemporalBest}{Dynamic}' in tex
     assert r'\newcommand{\TemporalBestError}{6.00}' in tex
+    for split in ('Temporal', 'External'):
+        assert rf'\newcommand{{\{split}Persistence}}{{9.00}}' in tex
+        assert rf'\newcommand{{\{split}Calibrated}}{{7.00}}' in tex
+        assert rf'\newcommand{{\{split}CalibratedInterval}}{{+0.22 to +0.22}}' in tex
     assert (generated/'performance.pdf').read_bytes().startswith(b'%PDF')
     assert (generated/'verification.pdf').read_bytes().startswith(b'%PDF')
     p = tmp_path/'results/metrics.csv'
