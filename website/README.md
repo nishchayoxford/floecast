@@ -15,6 +15,12 @@ Open `http://127.0.0.1:8000/floecast/`. Serve the **contents** of `build/site/fl
 
 The report build receipt must accompany the PDF and match its bytes and study inputs. Basemap-only `--pending` ignores any report and cannot be combined with `--require-report`. The build copies the full software licence in addition to data and map attribution. A replay on a different UTC day may yield a different downloadable ZIP checksum because its OSI SAF source manifest records the access date; compare scientific result arrays and pinned source bytes separately from access-time metadata.
 
+## Publication checks
+
+The `gh-pages` branch contains the static files at its root. Under branch-based Pages, GitHub deploys that branch automatically. A green test run on `main` does not verify the deployed website.
+
+The manual **Verify and publish atlas** workflow on `main` takes the full reviewed `gh-pages` commit ID. With `publish` off it compares the site to the corresponding source, report and media, then packages the checked tree without changing the live site. Both runner choices are standard hosted images. To deploy through the workflow instead of the branch, first select **GitHub Actions** as the Pages source and check that the `github-pages` environment allows the `main` branch. Keep deployment restricted to the intended branch. Only then run with `publish` on. Verify the public URL and report bytes after deployment.
+
 ## Evidence contract
 
 - `assets/atlas.json`: bundled Natural Earth land, coast, graticule and label geometry in EPSG:3413 screen-oriented projected kilometres. The two original public-domain archives in `cartography/` are checksum-pinned and only used at build time. Ground scale is corrected at map centre using the WGS 84 polar stereographic local projection factor. Map lines use equal map scales; verification errors come from WGS 84 geodesics, not from distances measured on the map.

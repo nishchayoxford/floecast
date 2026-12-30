@@ -7,6 +7,14 @@ on:
         description: Reviewed full commit SHA at the tip of gh-pages
         required: true
         type: string
+      runner:
+        description: Standard hosted runner for both stages
+        required: true
+        type: choice
+        default: ubuntu-24.04
+        options:
+          - ubuntu-24.04
+          - macos-15
       publish:
         description: Deploy after verification (requires Pages in GitHub Actions mode)
         required: true
@@ -19,7 +27,7 @@ permissions:
 jobs:
   package:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-slim
+    runs-on: ${{ inputs.runner == 'macos-15' && 'macos-15' || 'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,7 +44,7 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$REVIEWED"
           mkdir _site
           git archive "$REVIEWED" | tar -x -C _site
-          test -z "$(find _site -type l -print -quit)"
+          test -z "$(find _site -type l -print)"
           for file in index.html explorer.js style.css cartography.css; do
             cmp "website/$file" "_site/$file"
           done
@@ -58,7 +66,7 @@ jobs:
   deploy:
     needs: package
     if: inputs.publish && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-slim
+    runs-on: ${{ inputs.runner == 'macos-15' && 'macos-15' || 'ubuntu-24.04' }}
     timeout-minutes: 12
     permissions:
       pages: write
