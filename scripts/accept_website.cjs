@@ -214,15 +214,18 @@ async function run(){
         assert.equal(await page.locator('#contact').getByRole('link',{name:'GitHub profile'}).getAttribute('href'),'https://github.com/nishchayoxford');
         assert.equal(await page.locator('#contact').getByRole('link',{name:'Ask a project question'}).getAttribute('href'),'https://github.com/nishchayoxford/floecast/issues');
         await outputScreenshot(page,evidence,`${width}-contact`,'#contact');
-        await page.locator('#drift-film summary').click();
         const video=page.locator('#drift-film video');
+        // A fast keyboard user can press Space before <details> dispatches toggle.
+        assert.equal(await video.locator('source').getAttribute('src'),'assets/drift-preview.mp4');
+        assert.equal(await video.getAttribute('preload'),'none');
+        await page.locator('#drift-film summary').click();
         assert.equal(await video.isVisible(),true);
         assert.equal(await video.evaluate(el=>el.controls&&el.paused&&!el.autoplay),true);
         await video.focus(); await page.keyboard.press('Space');
         await page.waitForFunction(()=>{const el=document.querySelector('#drift-film video');return el.videoWidth>0&&el.currentTime>.3;});
-        await video.evaluate(el=>el.pause());
         await outputScreenshot(page,evidence,`${width}-video`,'#drift-film');
         await page.locator('#drift-film summary').click();
+        await page.waitForFunction(()=>document.querySelector('#drift-film video').paused);
       }
       for(const path of linkPaths) {
         const response=await context.request.get(new URL(path,url).href);
