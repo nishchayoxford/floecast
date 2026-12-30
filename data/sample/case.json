@@ -1,0 +1,106 @@
+{
+  "case_id": "temporal_test-L1-2019T67-2020-04-03",
+  "t0_s": 1585870214,
+  "issue_utc": "2020-04-02T23:30:14+00:00",
+  "lat0": 84.71585,
+  "lon0": 15.61411,
+  "uv0": [
+    -0.167690320766,
+    -0.216422020034
+  ],
+  "obs_latlon": [
+    [
+      84.67517,
+      15.20955
+    ],
+    [
+      84.64896,
+      14.88166
+    ],
+    [
+      84.59033,
+      14.42917
+    ],
+    [
+      84.4660609884,
+      14.4242753152
+    ],
+    [
+      84.41784,
+      15.25735
+    ]
+  ],
+  "leads_h": [
+    0,
+    6,
+    12,
+    24,
+    48,
+    72
+  ],
+  "reference_parameters": {
+    "ca": 0.0012,
+    "cw": 0.0055,
+    "omega": 7.292115e-05,
+    "rho_air": 1.3,
+    "rho_ice": 917.0,
+    "rho_water": 1025.0,
+    "thickness_m": 1.0,
+    "turn_deg": 25.0,
+    "wind_factor": 0.02
+  },
+  "dynamic_parameters": {
+    "ca": 0.0012,
+    "cw": 0.0055,
+    "omega": 7.292115e-05,
+    "rho_air": 1.3,
+    "rho_ice": 917.0,
+    "rho_water": 1025.0,
+    "thickness_m": 1.0,
+    "turn_deg": 25.0,
+    "wind_factor": 0.02
+  },
+  "calibrated_parameters": {
+    "wind_factor": 0.01894811817859763,
+    "turn_deg": 22.41367103229785
+  },
+  "empirical_dt_s": 900,
+  "dynamic_dt_s": 120,
+  "expected_endpoint_error_km": {
+    "dynamic:6": 2.28118549141,
+    "dynamic:12": 3.32114483639,
+    "dynamic:24": 4.80423787273,
+    "dynamic:48": 6.0053231186,
+    "dynamic:72": 6.4611492748,
+    "persistence:6": 0.579519794502,
+    "persistence:12": 1.99987145146,
+    "persistence:24": 5.31360981542,
+    "persistence:48": 19.0102250706,
+    "persistence:72": 45.9889872893,
+    "stationary:6": 6.17184322755,
+    "stationary:12": 10.6436730106,
+    "stationary:24": 18.6706657915,
+    "stationary:48": 30.5795576093,
+    "stationary:72": 33.4959040931,
+    "wind_calibrated:6": 1.20717595101,
+    "wind_calibrated:12": 1.40903097933,
+    "wind_calibrated:24": 2.70817517895,
+    "wind_calibrated:48": 2.96799840201,
+    "wind_calibrated:72": 2.90110502588,
+    "wind_reference:6": 0.98537871689,
+    "wind_reference:12": 1.2166571486,
+    "wind_reference:24": 2.96727067469,
+    "wind_reference:48": 4.67464545768,
+    "wind_reference:72": 4.55933003341
+  },
+  "wind_sha256": "710ca3325ddf9b28562efaa363c41cb82b6b68c5007a0a546d1e37e79fc31e62",
+  "parent_inputs_sha256": {
+    "era5_wb2.npz": "1dd78167eb9ed691f4413c41792ace4303740b40644fc6acb791bf7e0cedd78d",
+    "observations.csv": "e79032454d8e422c9b1bc5f3b3a7ae18dc21ea9e255fa5dad7c1ecf258c5ba36",
+    "study.toml": "cc20861655ecf703e2e9b99828f0a07a592c236b6c6d6d1ecd7fe5d6b08bc295"
+  },
+  "parent_output_sha256": "516c39a2c8e01150b503c61373483059ebbc4f2d27d5d723aa82ef35191f6364",
+  "observations_doi": "10.18739/A21N7XP19",
+  "dataset_credit": "Bliss et al. (2022), MOSAiC Distributed Network, Arctic Data Center, CC BY 4.0; initialisation and WGS84 interpolation from original GPS fixes.",
+  "forcing_credit": "Contains modified Copernicus Climate Change Service information (2020), ERA5 via WeatherBench 2. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
+}

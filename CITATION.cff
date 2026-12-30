@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it and the underlying datasets.
+title: 'FloeCast: Physics-Based Arctic Sea Ice Drift Modelling and Forecast Validation'
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Tiwari
+    given-names: Nishchay
+repository-code: https://github.com/nishchayoxford/floecast
+url: https://nishchayoxford.github.io/floecast/
+keywords: [sea ice, Arctic, drift, Lagrangian, hindcast, uncertainty quantification]

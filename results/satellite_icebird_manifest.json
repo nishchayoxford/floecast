@@ -1,0 +1,428 @@
+{
+  "dataset": "EUMETSAT OSI SAF OSI-450-a1 daily 25 km, CC BY 4.0",
+  "doi": "10.15770/EUM_SAF_OSI_0023",
+  "access_day_utc": "2026-12-30",
+  "uses": "post-hoc IceBird subset, not a replacement for the primary comparison or proof of tethering",
+  "status_counts": {
+    "supported_ice": 189,
+    "missing": 36
+  },
+  "supplied_positions": 16425,
+  "inputs": {
+    "2019-04-08": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904081200.nc",
+      "bytes": 1136747,
+      "sha256": "62d9738acdc3ac5f76feab5aa60d98add5b27124716a9d2c00f9fb68b025e99a"
+    },
+    "2019-04-09": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904091200.nc",
+      "bytes": 1137354,
+      "sha256": "1a4f0f0c56146b745e8789c19b302332681d9f0302f17de1a8316b3a5eee39c6"
+    },
+    "2019-04-10": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904101200.nc",
+      "bytes": 1138361,
+      "sha256": "e25fad35a4f5e4325546143558e07316ac7a1eb709c65d445139d67d21b6d5e8"
+    },
+    "2019-04-11": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904111200.nc",
+      "bytes": 1137858,
+      "sha256": "3d37d905c63bdb66609f16247fba38aa3ad39248d13abbd6db1dde9eafea4f6d"
+    },
+    "2019-04-12": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904121200.nc",
+      "bytes": 1137685,
+      "sha256": "e8d35b36af7590cbaba030a518ac92a5839fa7aecc360a5646ca3e8f0f95c326"
+    },
+    "2019-04-13": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904131200.nc",
+      "bytes": 1137027,
+      "sha256": "1e85c0952eabc1d4e193e77406ba8655fc54357ec047836d14bee5c9c0eaa596"
+    },
+    "2019-04-14": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904141200.nc",
+      "bytes": 1140598,
+      "sha256": "c603fd282416535f51d0ac044404786b2ce85d0e57be2f7b7e10431c35955f2c"
+    },
+    "2019-04-15": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904151200.nc",
+      "bytes": 1140236,
+      "sha256": "92d4508e5aee882010f7df6f173541ca9e0e03590fabaa27e206f9b77b1b99b4"
+    },
+    "2019-04-16": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904161200.nc",
+      "bytes": 1139947,
+      "sha256": "6d0360ebf5666c4ce4832718cf4751aa54d5b92d87095f41c8be5e3d87823354"
+    },
+    "2019-04-17": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904171200.nc",
+      "bytes": 1137975,
+      "sha256": "cd494b66caf2ea233f7bad2aac5e8044e8568eb3974b829f6b7c361b554dd803"
+    },
+    "2019-04-18": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904181200.nc",
+      "bytes": 1137600,
+      "sha256": "ecd21d90702a3bf4de4ce957baca0a6be87736fea12a68afa367e779ab382a88"
+    },
+    "2019-04-19": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904191200.nc",
+      "bytes": 1201119,
+      "sha256": "77e1c2d74f657c9ec899858f752741ef11770f1c90b4ab5438a99c4055cef6c6"
+    },
+    "2019-04-20": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904201200.nc",
+      "bytes": 1137801,
+      "sha256": "a6c41452c6e71b7f68bf0747ea107e2008cdee785858ea274299e95612c6a3a4"
+    },
+    "2019-04-22": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904221200.nc",
+      "bytes": 1137295,
+      "sha256": "ffc9499ed64f1761dfb2fdcb839ee5a8fbc875803b9d95ab9948e70375a10651"
+    },
+    "2019-04-23": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904231200.nc",
+      "bytes": 1137013,
+      "sha256": "58c0520dd8eb24a8fc105b1a76fe3b9577e48f812b51a223c3eb5c8bdc1fbe2c"
+    },
+    "2019-04-24": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904241200.nc",
+      "bytes": 1137094,
+      "sha256": "5f72209ada67d85cdf8c962ac6339aadf1bec3b806a58c05c1ee7b1eb289c0ff"
+    },
+    "2019-04-25": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904251200.nc",
+      "bytes": 1137038,
+      "sha256": "4e0424905953a56e28e0abb58c3d30fcdc13a56296499a7c5df2d166b1327c34"
+    },
+    "2019-04-26": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904261200.nc",
+      "bytes": 1134791,
+      "sha256": "524f2451d212a112cc41c6b88cc595eab160fceb20746255d4fc778b8acc20e9"
+    },
+    "2019-04-27": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904271200.nc",
+      "bytes": 1133764,
+      "sha256": "b9708be63f51e67d019de350acb2b588467d7a260a1e3b5e5eb987c479f85eb4"
+    },
+    "2019-04-28": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904281200.nc",
+      "bytes": 1138571,
+      "sha256": "0ffcd317ec2e82a4937886d178784fcdf0b3ae09804df7c0a4b68bc8fd775b78"
+    },
+    "2019-04-29": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904291200.nc",
+      "bytes": 1139922,
+      "sha256": "512df6f9328c006c2a88a9f7c2435f392d34832271ea053f0a0d3b64c959ad67"
+    },
+    "2019-04-30": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/04/ice_conc_nh_ease2-250_cdr-v3p1_201904301200.nc",
+      "bytes": 1138869,
+      "sha256": "7d91994d54037dd7e300b88e7f7c7631454a23a586e25863c468aa537f384fe8"
+    },
+    "2019-05-01": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905011200.nc",
+      "bytes": 1120477,
+      "sha256": "be6f413e43ba53dfaf75107d0e06491e213ebaaeabdedaedc6574d24aa80101d"
+    },
+    "2019-05-02": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905021200.nc",
+      "bytes": 1122631,
+      "sha256": "dcfa02b75ebd7428b9e89acbdb8d6b5f1ca42311eca392782835d7e6fc169b28"
+    },
+    "2019-05-03": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905031200.nc",
+      "bytes": 1123039,
+      "sha256": "6c5ffa18350b6e935e45e27c5aba2fdfd38c0caa4705b2b974be7c29d8005ce6"
+    },
+    "2019-05-04": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905041200.nc",
+      "bytes": 1122532,
+      "sha256": "c834656511ae39a99f0542eeaf067b50e0fc4eb4895e8a085a9ae063cc7473e4"
+    },
+    "2019-05-05": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905051200.nc",
+      "bytes": 1122773,
+      "sha256": "57618119afd0974184f119146cfa9904f0b89e07e6bb9dbf82887ad509e5a1c8"
+    },
+    "2019-05-06": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905061200.nc",
+      "bytes": 1124027,
+      "sha256": "d12b556a418f9ea1fb45d55f2629c4bc88970a3f0242ccdf377049b4a89f6b59"
+    },
+    "2019-05-07": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905071200.nc",
+      "bytes": 1127113,
+      "sha256": "bbd5821424e602ffc859d44f6d86bd96dd9f8b1ee836f54a9b3250154de43feb"
+    },
+    "2019-05-08": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905081200.nc",
+      "bytes": 1128040,
+      "sha256": "992f49418e17e1a3eb96d8d7aa93bd6e4f54edaff6e6d60dc7f247bba18926e3"
+    },
+    "2019-05-09": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905091200.nc",
+      "bytes": 1181904,
+      "sha256": "791ad831ca5ddba1b3661c67326b96bcede4c2a4d27d45e59ea2e745f58709c4"
+    },
+    "2019-05-10": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905101200.nc",
+      "bytes": 1187932,
+      "sha256": "1463080ec164bbef5813bb20741fa7a690572a5ae52a4acf0ff9b4284faac9bf"
+    },
+    "2019-05-11": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905111200.nc",
+      "bytes": 1126056,
+      "sha256": "9b3648c230ec4bec290398599b5ad76680e237ccb0ac95a96990a64e118117bb"
+    },
+    "2019-05-12": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905121200.nc",
+      "bytes": 1124107,
+      "sha256": "b29d1f543e5ffb03da00947eeba81a8f7b307973efe5bb21d98b5a7e86886595"
+    },
+    "2019-05-13": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905131200.nc",
+      "bytes": 1122073,
+      "sha256": "bb66bbfde83eec19169dc1e9175c8857c214457ec8ece49e40c8c61d483951a0"
+    },
+    "2019-05-14": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905141200.nc",
+      "bytes": 1121753,
+      "sha256": "46cd53cb2cbfd10462699b29145828d68fda4af052446797de39644370d6c6b2"
+    },
+    "2019-05-15": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905151200.nc",
+      "bytes": 1122772,
+      "sha256": "cf6485989f5520284fc7d18423503cdef72291dcc4aef7e215f44c30558b90db"
+    },
+    "2019-05-16": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905161200.nc",
+      "bytes": 1123768,
+      "sha256": "e6570b6bfe38094927f22bbe21c1d8d91d90f2672e0e224415357d9ecfc6c2aa"
+    },
+    "2019-05-17": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905171200.nc",
+      "bytes": 1125762,
+      "sha256": "b3f6c86ab988a507f9c0c33970d9556f0d32157ed1943abddfb9fe7b4855d9f9"
+    },
+    "2019-05-18": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905181200.nc",
+      "bytes": 1127127,
+      "sha256": "f66e8fcd59bcf0fa76ab9b984b8fd1a64aa67222df84e9f6d4b962a7c0698f1c"
+    },
+    "2019-05-19": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905191200.nc",
+      "bytes": 1128516,
+      "sha256": "28ed0d744cfb19cbb011e00bd44c53cc860d0d46bf1dced18537daaf296d2eb5"
+    },
+    "2019-05-20": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905201200.nc",
+      "bytes": 1128955,
+      "sha256": "1a23dafa6724c1f06157489f852b6459b194ffe819e414d551729a0d935c539d"
+    },
+    "2019-05-21": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905211200.nc",
+      "bytes": 1129711,
+      "sha256": "204061e4546da163e272cd39182fecb48b9cc249b0ffe5dc4efb74ab30c3c0fc"
+    },
+    "2019-05-22": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905221200.nc",
+      "bytes": 1130224,
+      "sha256": "bd0e75c24a91b5afea933813069554d3603a2d068463d48febdd37d34ca411e9"
+    },
+    "2019-05-23": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905231200.nc",
+      "bytes": 1129841,
+      "sha256": "7de98f65f259122c7dce21c7de05560cb25f33b621759553995846b598cefa37"
+    },
+    "2019-05-24": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905241200.nc",
+      "bytes": 1130890,
+      "sha256": "08cafc11c0d6894f691eaf2a35b9eb013529b1bf681aebea07a393429407ea05"
+    },
+    "2019-05-25": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905251200.nc",
+      "bytes": 1131220,
+      "sha256": "a18dcd63094100ba5bc4bf2174b66dfdfc2398e8d9ee9fe52a340033a7b2066d"
+    },
+    "2019-05-26": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905261200.nc",
+      "bytes": 1131666,
+      "sha256": "81043a06725f2471c65b00edd8e47e5421007b1d892c808f53c245e5054c25b6"
+    },
+    "2019-05-27": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905271200.nc",
+      "bytes": 1129727,
+      "sha256": "faa797e8703cde8421ca62a7ae8e99177100a107f81aabe64dd7b8c9c99e534c"
+    },
+    "2019-05-28": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905281200.nc",
+      "bytes": 1130223,
+      "sha256": "102a69a7bafcf6a8a701cbb2d9d38935c313e3e12189fe3dabbecb6e988480f3"
+    },
+    "2019-05-29": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905291200.nc",
+      "bytes": 1131802,
+      "sha256": "6f993489dba2782009ff19cd2964e440f8e1d5a34d29b014547a69ad04d01e35"
+    },
+    "2019-05-30": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905301200.nc",
+      "bytes": 1129625,
+      "sha256": "1e6255d967d0e00b3fd5139cf59fcb6aa55477bfa07a9972a3858a6b1eb7f6de"
+    },
+    "2019-05-31": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/05/ice_conc_nh_ease2-250_cdr-v3p1_201905311200.nc",
+      "bytes": 1127535,
+      "sha256": "170248d93e0b4e9a5528b391c9feb487596a3bf26e7fc51edf55c94bcdef99cf"
+    },
+    "2019-06-01": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906011200.nc",
+      "bytes": 1169756,
+      "sha256": "5895baf92acd7e4bfb6616d1ca6809a63f26823d0cd0d14ef6c6932c8a2f6b03"
+    },
+    "2019-06-02": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906021200.nc",
+      "bytes": 1109629,
+      "sha256": "22a7df8d737befbf50df4a615c496c29bca74eafc87f4d63b9382700dfe12cd2"
+    },
+    "2019-06-03": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906031200.nc",
+      "bytes": 1110367,
+      "sha256": "127a28fe78ff12bb4eab9ae1e9a1293a72267fc4f0eddb3c317eabadef74a1f9"
+    },
+    "2019-06-04": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906041200.nc",
+      "bytes": 1110090,
+      "sha256": "f0bfd6ff3086c3546e893383b4be9d93518388e0fdcd96e1835b7e37e4e5102c"
+    },
+    "2019-06-05": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906051200.nc",
+      "bytes": 1113482,
+      "sha256": "2b830ebe01f05f41c84cab1a1fc966b82b2e53e1220dd45e2b717d7ae7b21e35"
+    },
+    "2019-06-06": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906061200.nc",
+      "bytes": 1113602,
+      "sha256": "07ef2640e1017aeae319ec034252ac6c77ad5b3623468ea28bdc5e5b3ed25429"
+    },
+    "2019-06-07": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906071200.nc",
+      "bytes": 1112808,
+      "sha256": "9a309e1adbd3ecc932e5eae581c34fc47215ff08d88fcbd5926f9c403c90eafe"
+    },
+    "2019-06-08": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906081200.nc",
+      "bytes": 1112501,
+      "sha256": "2b0575c3bf0d6f0a6ace0779b059f623c4e7a47676e15734403527036ff1421e"
+    },
+    "2019-06-09": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906091200.nc",
+      "bytes": 1110804,
+      "sha256": "359961e0df9bd4423cffc75ecb8dc5f3c82d619e7b1c9c3d45ab39ef004afaf5"
+    },
+    "2019-06-10": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906101200.nc",
+      "bytes": 1110933,
+      "sha256": "d9ecbae4ce73751fdaf938cc3ae2169358632bc113192cb27c194aa4f884cbc2"
+    },
+    "2019-06-11": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906111200.nc",
+      "bytes": 1111165,
+      "sha256": "0781bdbb2d1b9860e8b262712309234846f5f0bdd9deea7db36237e5aa7ef249"
+    },
+    "2019-06-12": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906121200.nc",
+      "bytes": 1112025,
+      "sha256": "4aa16b77288fcca5718171b4678381d20e4d04674e53d18a48ad90112c36858d"
+    },
+    "2019-06-13": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906131200.nc",
+      "bytes": 1112444,
+      "sha256": "6369e6eef291958eda567d20f5e97e96d90fd7bd941da46b0c9da2ee8f38fd28"
+    },
+    "2019-06-14": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906141200.nc",
+      "bytes": 1114847,
+      "sha256": "d363bca0c05fd60066f95f74d7030bd25f553accd975ef2bcd1a13de7da9ba40"
+    },
+    "2019-06-15": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906151200.nc",
+      "bytes": 1115822,
+      "sha256": "85d598d2ec7619c7a58211d18a31bb3e8ad59f0cd5b988abdbf23c609fb173f6"
+    },
+    "2019-06-16": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906161200.nc",
+      "bytes": 1115372,
+      "sha256": "f017ccd2469d2486ea039ba0aeed642726ccc88ee39b2e14d4d4cf8bcf08d694"
+    },
+    "2019-06-17": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906171200.nc",
+      "bytes": 1115107,
+      "sha256": "9638ba0c131b4f2233e1fa9e2074bebd67018d69623e16715d7b0416b95cc78d"
+    },
+    "2019-06-18": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906181200.nc",
+      "bytes": 1114115,
+      "sha256": "cd3caeb28df859ff70f851c1334802ba805c238f162dacf19a69e65bccda062d"
+    },
+    "2019-06-19": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906191200.nc",
+      "bytes": 1115037,
+      "sha256": "59d5b6794cc5801414ec6947a1de68f91131e4e04759c9f71e3700069c515b75"
+    },
+    "2019-06-20": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906201200.nc",
+      "bytes": 1114650,
+      "sha256": "5d8db1b7e293b7697ac33e21c9884ce74212d6f0c0dd136c806a8051afafe42c"
+    },
+    "2019-06-21": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906211200.nc",
+      "bytes": 1115817,
+      "sha256": "cb41e27285d1d7b84e1fec31ade827e54ffe26be2e9d6d56bcb2c8dd74f92ba3"
+    },
+    "2019-06-22": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906221200.nc",
+      "bytes": 1117155,
+      "sha256": "f003cab32a09624ed91a49a4103c4c87f2572f6f74254d7ac5d96d4dc9de7f53"
+    },
+    "2019-06-23": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906231200.nc",
+      "bytes": 1117215,
+      "sha256": "315f6b821f2a8e717120b7ef6905b5c8bd1661355972411b5c2911d7b371de81"
+    },
+    "2019-06-24": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906241200.nc",
+      "bytes": 1117155,
+      "sha256": "9a615e37cd5fa8a623d0ce15148f0ee2f2a6973be9723ee8ff1f5e9801dfcd7e"
+    },
+    "2019-06-25": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906251200.nc",
+      "bytes": 1119923,
+      "sha256": "4204e776546de470abc1c8cdb9abc5f9a3b75dcb34c784b85ee93da5349df907"
+    },
+    "2019-06-26": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906261200.nc",
+      "bytes": 1117106,
+      "sha256": "98767986096aee71f5327d90683c721fd3a199d6d5855c93b39cc142dfb88886"
+    },
+    "2019-06-27": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906271200.nc",
+      "bytes": 1117696,
+      "sha256": "710024c120e6677f32261fe73ecb18e6209a9f669acf87f28e56abdd5f8ffef7"
+    },
+    "2019-06-28": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906281200.nc",
+      "bytes": 1133091,
+      "sha256": "771e273e086cbb1f61a536afcff24e3a2337ba6d8c5d5dfd256469a7f6ccd083"
+    },
+    "2019-06-29": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906291200.nc",
+      "bytes": 1120803,
+      "sha256": "2f2be97b9ee82fe2f00dbe5ab78ec90abb26cfa95753570f5f682a8bc640b110"
+    },
+    "2019-06-30": {
+      "url": "https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/2019/06/ice_conc_nh_ease2-250_cdr-v3p1_201906301200.nc",
+      "bytes": 1119403,
+      "sha256": "b0122d9d5fe72a9ac279399567c36943165dc85a3d64462bce95c491a55a4873"
+    }
+  }
+}

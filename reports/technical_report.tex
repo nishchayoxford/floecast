@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr,siunitx}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[colorlinks=true,linkcolor=teal!58!black,urlcolor=teal!60!black,citecolor=teal!65!black,
+ pdftitle={FloeCast: Physics-based Arctic sea ice drift hindcasts},pdfauthor={Nishchay Tiwari}]{hyperref}
+\input{generated/numbers.tex}
+\definecolor{navy}{HTML}{142A3B}
+\definecolor{sea}{HTML}{08776B}
+\color{navy}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries FLOECAST}
+\fancyhead[R]{\small\sffamily \RunNotice}
+\fancyfoot[L]{\small\sffamily Independent technical research report}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.66em plus .12em minus .1em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\sectiontag}[1]{\noindent\textcolor{sea}{\sffamily\bfseries\small #1}\par}
+\newcommand{\E}{\mathrm{E}}\newcommand{\N}{\mathrm{N}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\reportfigure}[3]{\begin{center}\includegraphics[width=\linewidth]{generated/#1.pdf}
+\captionof{figure}{#2}\label{#3}\end{center}}
+\newcommand{\rtable}[4]{\begin{center}\captionof{table}{#1}\label{#2}\small
+\begin{tabular}{#3}\toprule #4\end{tabular}\end{center}}
+\begin{document}
+\vspace*{13mm}
+\sectiontag{ARCTIC DRIFT / TECHNICAL REPORT}
+{\sffamily\bfseries\fontsize{44}{48}\selectfont FloeCast\par}
+\vspace{2mm}
+{\sffamily\bfseries\LARGE Physics-based Arctic sea ice drift hindcasts\par}
+\vspace{1mm}
+{\sffamily\large A paired Lagrangian benchmark using buoy GPS and atmospheric reanalysis\par}
+\vspace{6mm}
+{\sffamily Nishchay Tiwari\hfill Independent research\par}
+\vspace{3mm}
+{\color{sea}\rule{\linewidth}{1.3pt}}\par
+\section*{Abstract}
+How much does a wind-driven trajectory model improve on extrapolating a buoy's recent motion? FloeCast compares stationary and persistence baselines with a fixed wind law, its calibrated counterpart, and a transient quadratic-drag and Coriolis model. We initialize from native GPS fixes sampled on a daily schedule; each model is scored on the same cases and lead times from 6 to 72 hours. The empirical fit uses only the early MOSAiC period, the persistence window is selected on a separate MOSAiC interval, and results are reported separately for a later MOSAiC period and the IceBird 2019 campaign. Future wind is drawn from a coarse ERA5 reanalysis archive; these are retrospective hindcasts, not operational forecasts.
+
+At 72 h the lowest endpoint root-mean-square error was \TemporalBestError\ km (\TemporalBest; $n=\TemporalN$) in the MOSAiC temporal test and \ExternalBestError\ km (\ExternalBest; $n=\ExternalN$) in the IceBird external test. These are descriptive rankings, not a transfer guarantee. Calendar-block resampling measures sensitivity to which weather episodes enter a score. The ensemble experiments, where reported, quantify the consequences of stated perturbations rather than the probability of future ice positions. In particular, unmeasured ocean motion, unknown continued attachment and unresolved pack stresses prevent attribution of residuals to an individual force.
+
+\vfill
+\sectiontag{SCOPE}
+\small This study estimates point trajectories, not pack deformation, navigability or operational safety. Both buoy campaigns are finite, clustered observational samples. Dataset credits and commands for independent reproduction appear at the end.
+\newpage
+
+\section{Scientific premise and questions}
+The displacement of one point on sea ice integrates its velocity through a changing atmosphere, ocean and surrounding ice cover. The same endpoint can result from a good trajectory or from compensating errors in speed and heading. Persistence provides a practical reference because the recent drift carries information about all processes that acted on the observed floe, including processes absent from a simpler momentum balance. The present comparison asks whether later reanalysis winds add enough information to beat that reference.
+
+\subsection{What has already been established}
+Thorndike and Colony related Arctic ice drift to geostrophic winds and estimated a mean circulation residual, finding that useful wind--ice relationships varied with region and timescale \cite{thorndike1982}. A coefficient fit against geostrophic winds does not directly transfer to a law using 10 m wind. Brunette et al. made the empirical coefficient state dependent using ice thickness and independently compared inferred currents with ocean estimates; their Eq.~(5) is the starting point for the empirical branch in FloeCast \cite{brunette2022}. Their velocity-estimation task is different from a rolling endpoint hindcast.
+
+Observed momentum transfer varies with under-ice roughness and stratification. Cole et al. used instrument clusters in the Canada Basin to measure associated differences in ice--ocean drag \cite{cole2017}. Heorton et al. show that the inferred drag depends on averaging timescale and the representation of the ocean current \cite{heorton2019}. These studies motivate treating drag parameters as effective coefficients rather than site measurements. Seasonal variations in concentration and thickness are not interchangeable: Olason and Notz report changes in basin-scale drift that also track changes in the localization of deformation \cite{olason2014}. A high gridded ice-area fraction can coexist with mobile ice, while an isolated point cannot establish the stress state of the surrounding pack.
+
+A viscous--plastic or elastic--viscous--plastic continuum model would add constitutive stress and interactions among locations \cite{hunke1997,cice}. Instead, we deliberately remove that capability to test what a hierarchy of non-interacting particle models can capture. Failure is informative even when the available observations cannot identify which term is missing. In particular, added physical terms may improve the representation of a limiting balance without improving held-out endpoints.
+
+\subsection{Questions and comparisons}
+\begin{enumerate}
+\item How do matched endpoint scores and their tails grow across lead times, and when do the wind-driven models beat recent observed motion?
+\item Does an effective wind fit from early MOSAiC transfer to the later interval and to an external campaign? Does transient acceleration help under the same zero-current assumption?
+\item How sensitive are the conclusions to weather episodes, parameters, initial states, and discretization? Which observed regimes remain too poorly supported to compare?
+\end{enumerate}
+\textbf{Contribution.} The new result is a reproducible validation design, not a new drag law: the same clock, accepted cases, horizons and scoring geometry are applied to each model. Verification against analytical/numerical controls, model--data comparison, and scenario perturbations answer different questions and are presented separately.
+\newpage
+
+\section{Observations and forcing}
+\subsection{Deployment and native GPS support}
+The MOSAiC branch uses one project-QC Distributed Network GPS deployment at each of the remote L1--L3 and M1--M6 ice stations \cite{mosdata,bliss2023}. The source descriptor and deployment inventory support initial ice association. We exclude ship and Central Observatory observations, later redeployments, co-located duplicates and inadequate native temporal support. We preserve the irregular native GPS timestamps; the hourly merged site product is not used. Three suggested instruments with predominantly longer realized reporting intervals were excluded rather than made hourly. ADC object identities, deployment ranges and byte hashes are pinned in \path{data/observations_manifest.json}.
+
+IceBird uses three distinct hourly compact air-launched beacons (C29--C31) deployed onto sea ice in the same spring campaign \cite{ice29,ice30,ice31}. This is a separate campaign, not three independent realizations of Arctic drift. The workflow does not insert a deployment-location fix when it differs from the first GPS fix. GPS is the validation observation; recorded body/water temperature is not substituted for air temperature and pressure is not provided by the chosen exports. No current, thickness or stress measurements are assimilated.
+
+\rtable{Native GPS quality control before hindcast-window selection. The counts are fixes, not trajectory experiments.}{tab:obs}{lrrrrrr}{
+Campaign & Buoys & Input & Outside dates & Rejected & Retained & Segments \\\midrule
+\input{generated/qc_rows.tex}}
+
+Timestamp and position eligibility, strict record order, duplicate rejection and supplied position flags are applied before selection. A gap exceeding 1.5 times nominal cadence breaks continuity. Above \SI{2}{\metre\per\second} on a cadence-supported step, a fix is rejected as an isolated spike only when both adjacent steps are implausible and its neighbours are mutually plausible; otherwise continuity is broken. This is a screening rule, not a physical upper bound on ice motion. The source descriptor gives order-metres GPS accuracy for capable devices, not a per-fix error model \cite{bliss2023}.
+
+\subsection{Retrospective atmospherics and ice-area fraction}
+The accessible baseline is WeatherBench~2 ERA5 with nominal $1.5^\circ$ spacing and 6 h cadence, conservatively regridded by the provider; ERA5 itself has hourly output \cite{hersbach2020,wb2}. Local acquisition verifies object receipts and extracts 10 m eastward and northward wind and the ERA5 sea-ice area fraction from the Arctic part of the grid. \SupportedWind\% of archived SIC grid records are finite; this unweighted grid fraction is neither an area nor a trajectory fraction. Time padding only supplies interpolation support. ERA5 wind and SIC are fields from the retrospective archive, not local instrument observations. SIC is a boundary field used for screening and stratification, not an independently measured attachment state. The archive does not substitute for a coupled ice--ocean product.
+\newpage
+
+\section{Model hierarchy: displacement and wind transfer}
+\textbf{Stationary.} Hold the initial location for every lead. This baseline tests whether a model does more than fit zero displacement; it uses neither prehistory velocity nor winds.
+
+\textbf{Persistence.} Let $\vct r_0$ be the outward unit normal at the issue fix and $\vct v_0$ the estimated preceding velocity embedded in its tangent plane (\si{\metre\per\second}). On the sphere of radius $R=\SI{6371000}{\metre}$ the exact geodesic is
+\begin{equation}
+\vct r(t)=\cos(\gamma)\vct r_0+\sin(\gamma)\frac{\vct v_0}{|\vct v_0|},\qquad
+\gamma=\frac{t|\vct v_0|}{R},\label{eq:persist}
+\end{equation}
+where $t$ is elapsed time (s); for $|\vct v_0|=0$ the point is stationary. This holds speed and parallel-transports heading. Holding local east/north components fixed would be a different Arctic trajectory test.
+
+\textbf{Fixed and calibrated wind laws.} Each empirical trajectory solves for the velocity directly, without inertia:
+\begin{equation}
+\begin{bmatrix}v_\E\\v_\N\end{bmatrix}=\begin{bmatrix}U_{w,\E}\\U_{w,\N}\end{bmatrix}
++\alpha\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}
+\begin{bmatrix}U_{a,\E}\\U_{a,\N}\end{bmatrix}.\label{eq:empirical}
+\end{equation}
+Here $\vct U_a$ and $\vct U_w$ are wind and current vectors in \si{\metre\per\second}. East and north are true local basis directions. $\alpha$ is dimensionless and positive $\theta$ means clockwise from the direction \emph{toward which} the wind blows. Thus an eastward wind rotated $90^\circ$ clockwise points south. Meteorological wind-from bearings must not be used directly in this formula. The round reference values are $\alpha=\RefAlpha\%$ and $\theta=\RefAngle^\circ$ (motivated by the observed wind response and the 10 m-wind fit of Brunette et al. \cite{thorndike1982,brunette2022}). The reference is not tuned to these buoy endpoints.
+
+\subsection{Why a linear response can approximate quadratic stresses}
+For steady, low-inertia ice with negligible Coriolis, slope and contact stresses, and wind slip dominated by the wind itself, equate opposing unrotated stresses. Their magnitudes imply $|\vct v-\vct U_w|/|\vct U_a|\simeq\sqrt{\rho_a C_a/(\rho_w C_w)}$, with densities $\rho$ and drag coefficients $C$ as defined in Section~\ref{sec:momentum}. This argument gives the amplitude scaling in Eq.~\eqref{eq:empirical}; it does not independently derive a constant angle. Rotation can represent an aggregate turning response in steady models \cite{brunette2022,heorton2019}. The fully relative, non-rotating two-drag balance at zero current instead gives the exact scalar factor $q/(1+q)$ with $q=\sqrt{\rho_a C_a/(\rho_w C_w)}$ when the two slips are collinear and opposite. Thickness drops out of that limiting balance; an observed amplitude alone cannot separate drag coefficients.
+
+Neither wind law assumes that $\vct U_w=0$ was observed; it is a controlled model simplification. The calibrated law can absorb correlated omitted terms. The effective $\alpha$ and $\theta$ must not be read as estimates of the local drag coefficients, ocean current or Coriolis force.
+\newpage
+
+\section{Transient single-floe momentum}\label{sec:momentum}
+Take horizontal momentum of a slab of constant thickness $h_i$ per unit horizontal \emph{ice} area. Dividing the integrated mass by that area gives $m_i=\rho_i h_i$ (\si{\kilogram\per\metre\squared}); boundary traction is already force per area. For a compact notation with ocean traction positive \emph{on the ice}, a representative balance is
+\begin{equation}
+ m_i\frac{D\vct v}{Dt}+m_i f\vct r\times\vct v
+ =\vct\tau_a+\vct\tau_w-m_i g\vct\nabla_s\eta+\vct\nabla_s\cdot\vct\sigma_i .\label{eq:full}
+\end{equation}
+$D/Dt$ is the tangent derivative following the moving position, $t$ is seconds, $\vct r$ is the local outward normal and $f=2\Omega\sin\phi$ (\si{\per\second}) at latitude $\phi$. The surface gradient is $\vct\nabla_s$, $g$ is gravity (\si{\metre\per\second\squared}), $\eta$ is sea-surface height (m), and $\vct\sigma_i$ denotes depth-integrated in-plane stress (\si{\newton\per\metre}). Slope drives motion downhill; the stress divergence represents spatially transmitted forces. This is a starting balance, not the full set of terms in a continuum sea ice implementation \cite{hunke1997,cice,brunette2022}.
+
+The implemented force model sets the last two terms to zero and does not include snow loading, grounding, deformation, melt, heat or ice concentration feedback. The traction law uses relative velocity and no rotation of the stresses:
+\begin{equation}
+ \vct\tau_j=\rho_j C_j |\vct U_j-\vct v|(\vct U_j-\vct v),\qquad j\in\{a,w\}.\label{eq:traction}
+\end{equation}
+Here $a$ denotes air and $w$ water, $\rho_j$ is medium density (\si{\kilogram\per\cubic\metre}), $C_j$ is a dimensionless bulk coefficient, and $\vct U_j$ and $\vct v$ are medium and ice velocities (\si{\metre\per\second}). The product has units \si{\newton\per\metre\squared}. The sign is toward the moving medium, not always opposite ice motion. With still water, $\vct\tau_w=-\rho_w C_w|\vct v|\vct v$ still removes energy. A prescribed current in a sensitivity run does not automatically supply the corresponding geostrophic surface tilt. The horizontal Coriolis term gives $(fv_\N,-fv_\E)$ in east/north components, turning an eastward velocity south in the Northern Hemisphere. Its scalar product with $\vct v$ is zero.
+
+\rtable{Dynamic-model constants. These are reference or assumed quantities, not site-specific estimates.}{tab:param}{lll}{
+Quantity & Value & Basis \\\midrule
+$C_a$, $C_w$ & $1.2\times10^{-3}$, $5.5\times10^{-3}$ & Historical drag magnitudes \cite{hunke1997} \\
+$\rho_a$, $\rho_w$, $\rho_i$ & 1.3, 1025, 917 \si{\kilogram\per\cubic\metre} & Fixed nominal SI densities \\
+$h_i$ & 1 m & Assumed; local thickness not assigned \cite{perovich2023} \\
+$\Omega$ & $7.292115\times10^{-5}$ \si{\radian\per\second} & Nominal Earth rotation \\
+$\vct U_w$ & $(0,0)$ \si{\metre\per\second} & Primary scenario, unmeasured \\}
+The drag pair is an order-of-magnitude benchmark, not a claim that source-model parameters (including their stress rotations) transfer unchanged to this analysis. Modern observations show regional and temporal changes in drag \cite{cole2017,heorton2019}. Concentration is not applied as a mixture-area factor because the particle balance is per unit floe area. No neighbouring floe forces can be computed from this one-particle geometry.
+\newpage
+
+\section{Numerical geometry and verification}
+\subsection{Motion in three coordinates on a two-dimensional surface}
+Use a unit Earth-fixed position $\vct r$ and tangent velocity $\vct v$ with $|\vct r|=1$, $\vct r\cdot\vct v=0$. Taking a time derivative of tangency with $\dot{\vct r}=\vct v/R$ gives the required radial acceleration:
+\begin{equation}
+ \dot{\vct r}=\frac{\vct v}{R},\qquad
+ \dot{\vct v}=\frac{\vct\tau_a+\vct\tau_w}{m_i}-f\vct r\times\vct v
+ -\frac{|\vct v|^2}{R}\vct r.\label{eq:sphere}
+\end{equation}
+The last term is geometric, not a drag or physical strain. Cartesian evolution avoids division by $\cos\phi$ and makes longitude wrapping harmless. A map projection does not enter the integration or error scoring.
+
+Weather archive EN vectors are expanded in the Earth-fixed tangent basis of each corner. The eight trilinear weights combine those three Cartesian components across time, latitude and periodic longitude. Dot products with the query's east and north unit vectors then recover the supported tangent components. Interpolating EN components before rotation would mix different physical frames. Scalar SIC is not rotated; any missing positively weighted corner invalidates it. A zero-weight missing corner does not. The query is unsupported beyond the extracted domain and across the campaign data gap; longitude supplies the EN convention at the exact pole.
+
+RK4 samples forcing at the evolving stage positions and UTC times. For an output interval of duration $H$ (s) and cap $d$ (s), use $\lceil H/d\rceil$ equal steps. Normalize the unit position after each accepted step and remove dynamic velocity's radial residual. The hindcast caps are \EmpiricalStep\ s (empirical) and \DynamicStep\ s (dynamic). These are distinct from the observation cadence, the hourly trajectory export, and six-hour forcing knots. A small step cannot recover information between forcing knots.
+
+\reportfigure{verification}{Kernel executions with smooth manufactured wind (A) and a uniform-wind thin-ice stress test (B). The latter compares with a 2.5 s numerical reference; missing 300 s marker at the strongest wind denotes non-finite integration, not zero error. Neither panel uses buoy observations.}{fig:verify}
+
+The manufactured equatorial problem prescribes $\dot\lambda=k(\lambda+b)(1+t/T)$ with rate $k$, angular offset $b$ and terminal time $T$; separate variables to obtain $\lambda(T)+b=(\lambda(0)+b)e^{3kT/2}$. The last step-halving pair gives observed orders \EulerOrder\ (Euler) and \RkOrder\ (RK4). Smooth-test orders do not establish error under piecewise interpolation or nonlinear drag at all thicknesses. At 300 s the 25 \si{\metre\per\second}, 0.3 m case is \ProbeStrongStatus. Large slip and small $m_i$ shorten the drag time scale, independent of the inertial period. See Section~\ref{sec:uq} for finite-scenario checks.
+\newpage
+
+\section{Experiment design: clocks, leakage and calibration}
+\subsection{The comparison unit}
+At most once per nominal midnight UTC per buoy, take the latest fix at or before that time, with lag no greater than 75 min. That actual GPS fix defines the initial position and all elapsed leads. A nominal 00:00 fix a few seconds in the future is not used. Persistence uses the last position \emph{strictly before} initialization and two positions per candidate history secant, with supported interpolation only within the retained prior segment. The previous fix must be within the configured lag; the latest history fix and the initialization fix serve different roles. The velocity secants use WGS84 origin-relative components at the initialization point.
+
+The candidate horizons are 6, 12, 24, 48 and 72 h, but a case must support all hourly truth points through 72 h and all candidate histories. Segment and split boundaries are enforced before interpolation. A missing scheduled report can invalidate days of comparisons at long lead; a high density of retained raw fixes need not imply a large common cohort. Targets between supported native fixes are reconstructed by fractional distance along a WGS84 geodesic, not invented measurements. An observed-track SIC sample below 0.15 screens the case as probable open water; absent cells remain explicitly missing. This is a retrospective support rule (not a real-time classifier). A complete wind path is required on the observed hourly verification track. Non-finite model trajectories cannot silently become model-specific denominator changes.
+
+\rtable{Common cases by split. Bounds are UTC (end exclusive); days count distinct accepted nominal UTC dates. ``SIC missing'' means one or more required SIC queries were unsupported, with no observed-path estimate below the open-water threshold.}{tab:cohort}{ll lrrrr}{
+Interval & Start & End & Buoys & Days & Cases & SIC missing \\\midrule
+\input{generated/cohort_rows.tex}}
+
+\subsection{Freeze choices before examining held-out scores}
+For each training case, define $y_j$ (m) as the complex 6 h GPS displacement in the origin tangent frame, east plus $i$ times north. Define $x_j$ (m) as the trapezoidal integral of hourly reanalysis wind over the same first six hours on the observed training path. Intermediate winds are parallel-transported to the start before integration. Minimize $\sum_j|y_j-cx_j|^2$ with a zero intercept over training cases $j$:
+\begin{equation}
+ c=\frac{\sum_j \overline{x_j}y_j}{\sum_j|x_j|^2},\qquad
+ \widehat\alpha=|c|,\qquad\widehat\theta=-\arg c.\label{eq:fit}
+\end{equation}
+The conjugate is denoted by an overbar. The sign follows the clockwise convention. Squared vector loss gives high-wind displacements more leverage; nominally equal case weights do not equalize independent storms. The fitted amplitude is \FitAlpha\% with clockwise angle \FitAngle$^\circ$. The persistence history length minimizes validation endpoint RMSE across the five horizons and is frozen at \PersistenceWindow\ h; it also sets the dynamic initial velocity. Neither test reselects this window. During simulation winds follow model positions, not observed future paths; observed-path winds are used in the fit, screening and retrospective diagnostics only.
+\newpage
+
+\section{Verification measures and uncertainty of scores}
+\subsection{Endpoint, displacement and direction}
+For case $j$, let $d_j$ (km) be the WGS84 inverse-geodesic distance between predicted and GPS-derived endpoints at common time $T$. For a sample of size $n$, report median, empirical 90th and 95th percentiles, and
+\begin{equation}
+ E=\left(\frac{1}{n}\sum_{j=1}^{n}d_j^2\right)^{1/2},\qquad
+ S=1-\frac{E}{E_{\rm persistence}}.\label{eq:skill}
+\end{equation}
+$E$ is endpoint RMSE (km); skill $S$ is dimensionless and undefined if persistence RMSE is zero. Positive means smaller RMSE than persistence on the \emph{same} cases. An RMSE decline of 10\% corresponds to $S=0.10$; it is not 10 percentage points of success probability. Heavy tails affect RMSE more strongly than the median, a meaningful contrast when cases differ greatly in travel distance.
+
+Mean absolute displacement error measures the absolute difference of the two start-to-end distance magnitudes, not the distance between endpoints. Divide each start-to-end geodesic distance by $T$ (s) to get speed (\si{\metre\per\second}); the initial bearing of that geodesic supplies EN net-displacement velocity at the common start. Those component errors and speed bias are not instantaneous velocity residuals, and curved motion can have small net speed. Heading residual is predicted minus observed initial bearing wrapped to $[-180^\circ,180^\circ)$. Skip it unless both speeds are at least \SI{0.01}{\metre\per\second}. Circular mean heading is the argument of the mean of $\exp(i\delta_j)$, with $\delta_j$ heading residual in radians; its modulus in $[0,1]$ measures concentration, not accuracy. The mean can be ill-defined at small modulus. Along/cross error resolves the displacement from observed to predicted endpoint in the forward/right directions of the observed arrival tangent. Along/cross is withheld when observed net speed is too small.
+
+\subsection{Dependence across days and instruments}
+One case per buoy per day still allows three consecutive 72 h windows to overlap, and neighbouring buoys sample contemporary forcing. Rather than resample model rows as independent observations, form an uninterrupted nominal-day calendar within each held-out split. For each calendar day, store the count and sums of squared errors for model and paired persistence; even an empty day retains its calendar position. Sample overlapping blocks of consecutive days with replacement, concatenate and truncate to the original calendar length. Recompute RMSE and skill from the totals, keeping all same-day buoys together. Repeating the calculation with \SmallBlock- and \LargeBlock-day blocks (\BootstrapReps\ replicates) checks sensitivity to dependence treatment \cite{kunsch1989}. Report 2.5th and 97.5th percentiles of the valid replicates. A replicate with zero persistence sum cannot define skill.
+
+These intervals are conditional on the selected cohorts, forcing and fitted coefficients. They do not refit the model, estimate uncertainty across all campaigns, enforce meteorological stationarity, or decompose jointly sampled spatial and seasonal effects. Comparing intervals by overlap is not a test of the difference between two non-reference models. The two campaigns are reported separately rather than using a large pooled count to imply spatial representativeness.
+\newpage
+
+\section{Held-out hindcast performance}
+\reportfigure{performance}{Matched endpoint RMSE (top) and RMSE skill (bottom). Shading is the \SmallBlock-day moving-block 95\% percentile interval for the calibrated wind law only. A band crossing zero spans both improvement and degradation relative to persistence.}{fig:performance}
+\rtable{Held-out error (km except skill) from matched endpoints. The median and P95 columns refer to the 72 h errors.}{tab:score}{llrrrrrr}{
+Test & Model & 24 h RMSE & 48 h RMSE & 72 h RMSE & Median & P95 & Skill \\\midrule
+\input{generated/scores_rows.tex}}
+
+The lowest 72 h RMSE is \TemporalBest\ in MOSAiC (skill \TemporalBestSkill) and \ExternalBest\ in IceBird (skill \ExternalBestSkill). Negative skill is retained; it is not truncated to zero. MOSAiC tests later periods of the same deployments; the external IceBird campaign differs in timing, regional forcing and concentration support.
+\ifnum\Supplementary=1
+\RunReading\ The comparison depends on both the error summary and lead.
+\fi
+\newpage
+
+\section{Direction and conditional performance}
+\rtable{72 h net-displacement velocity and angle diagnostics. Velocity columns are in \si{\metre\per\second}; heading is the signed circular mean in degrees; cross is mean signed cross-track error in km. A dash indicates an undefined statistic.}{tab:dir}{llrrrrrrr}{
+Test & Model & Bias & E RMSE & N RMSE & Angles & Heading & $|\bar z|$ & Cross \\\midrule
+\input{generated/direction_rows.tex}}
+
+\subsection{When do the data support a comparison?}
+Wind regimes use mean wind speed over 0--72 h after transport to the starting frame: low $<5$ \si{\metre\per\second}, moderate $[5,10)$, and strong $\geq10$. The turning diagnostic is the maximum absolute wrapped 6 h direction change; both end-point winds must reach \SI{2}{\metre\per\second}. Rapid means at least $45^\circ$. SIC-supported regimes distinguish minimum SIC $[0.15,0.80)$ from $\geq0.80$ only among complete stencils. Bins require at least 20 cases and 12 nominal days. A missing row is not a zero error or evidence of insensitivity. Wind labels diagnose conditions in hindsight along the observed track. They are not predictors available at nominal issue time.
+
+\ifnum\HasRegimes=1
+\rtable{Available 72 h calibrated-wind regime reductions only; the persistence denominator is recomputed within each named subset.}{tab:regime}{lllrrr}{
+Test & Axis & Regime & Cases & RMSE (km) & Skill \\\midrule
+\input{generated/regime_rows.tex}}
+\else
+No supported calibrated-wind regime means are available for this build.
+\fi
+
+A high absolute error under strong winds could simply scale with larger displacement, while negative skill asks whether persistence is relatively better on those same cases. Reduced support in the IceBird test changes the population for SIC splits. Neither these reductions nor the observational design can establish a causal role for ice fraction, regime, or season; conditional tables should be read together with cohort support (Table~\ref{tab:cohort}).
+\newpage
+
+\ifnum\Supplementary=1
+\section{Supplementary IceBird satellite support audit}\label{sec:satellite}
+The full IceBird comparison includes trajectories with one or more unsupported ERA5 ice-fraction samples. For complementary satellite-based ice evidence, we collocated the \emph{same} IceBird GPS verification paths with the daily EUMETSAT OSI SAF record OSI-450-a1 on its 25 km EASE2 northern grid \cite{osisaf}. This post hoc audit did not change initial screening, model inputs, fit, case selection or primary metrics. The passive-microwave product uses ERA5 NWP inputs in its processing; it is a separate concentration product, not a completely independent measurement chain.
+
+Each hourly verification location uses its strict containing satellite cell for the corresponding UTC day, without spatial or temporal interpolation. Reject mask bits 1, 2, 8, 16, 32, 64 and 128; permit bit 4 (open-water filter). Mask failures or missing values are unsupported, not zero. A supported value below 15\% gives the probable-open label. Otherwise a window is ``supported ice'' only if all hourly positions are supported at or above 15\%; remaining windows are unknown. The audit uses \SatelliteFiles\ daily fields. Their center time is noon UTC, but a daily field is not a time-local hourly observation. The rule cannot determine floe identity, ice connectivity, or persistent beacon attachment.
+
+\rtable{Post hoc 72 h WGS84 endpoint RMSE (km) by IceBird satellite support. Counts are correlated rolling windows, not independent deployments.}{tab:osi}{lrrrrr}{
+Satellite support & Cases & Dates & Persistence & Wind fitted & Dynamic \\\midrule
+\input{generated/satellite_rows.tex}}
+
+\SatelliteReading\ It does not follow that missing ice fraction causes errors: mask status can co-vary with geography, coastal contamination, time and speed, while consecutive starts share buoys and verification periods. The unconditional IceBird estimates remain the primary campaign result.
+
+The audit separates an observable data-quality limitation from an untested explanation for outliers. Stronger evidence would combine deployment histories, local ice tracking, surface current information and a prospectively fixed support analysis. This audit does not supply a new independent campaign for uncertainty estimation.
+\newpage
+\fi
+
+\section{Path-scale counterexamples}
+\reportfigure{cases}{Hourly tracks expressed in WGS84 distance and azimuth relative to each start (east and north offsets); endpoints are solid dots, crossing mark denotes the start. Panels preserve aspect ratio but use local limits. Dates label actual UTC starts, not the nominal resampling day. No shoreline or coastal mask is inferred by this local view.}{fig:cases}
+\rtable{The selected held-out 72 h cases. Model scores are endpoint errors (km); turn is maximum supported 6 h wind direction change (degrees).}{tab:cases}{lllrrrr}{
+Selection & Buoy & Start date & Persist. & Wind fit & Dynamic & Turn \\\midrule
+\input{generated/case_rows.tex}}
+
+Cases are selected by absolute paired difference between persistence and calibrated wind at 72 h: retain the strongest win of each sign, if available. A third criterion is the largest qualified 6 h turn (at least $45^\circ$) among upper-quartile calibrated-wind errors pooled across both holdouts. The selector excludes dates within seven days of selected cases from the same campaign. These are deliberately contrasting examples, not representative percentiles or tests of how often one model wins. The selection log retains the literal criteria and case identifiers.
+
+An empirical trajectory adjusts to changing wind immediately, whereas persistence carries information about the preceding motion but cannot react to new forcing. Dynamic trajectories can lag a turn and be deflected by rotation; a close endpoint alone cannot show that a transient was captured. A large miss can also reflect an erroneous wind direction at the coarse grid scale, advection by ocean currents, contact forces or a change in buoy association. In particular, close to Greenland and the Canadian Arctic straits, the baseline grid cannot resolve all coastal gradients and the model omits coastal constraints. For C29/C30, an outlying displacement does not distinguish among these hypotheses. The study provides no independent current or attachment evidence for such attribution.
+
+\subsection{Checks on what the map can establish}
+Compare the four paths at equal leads and use the paired table for endpoint numbers rather than reading distances off the display. An apparent direction error from the start can differ from local cross-track error at arrival. A nearly correct endpoint after a strongly different path would still give a small scalar score. This is why the paper retains path comparisons and angle statistics alongside the endpoint score, but does not interpret each hourly point as an independent observation.
+\newpage
+
+\section{Sensitivity and uncertainty budgets}\label{sec:uq}
+\rtable{72 h 95\% paired skill percentile intervals. Resampling uses the calendar within each test separately; neither date blocks nor trajectories are independent campaigns.}{tab:boot}{llll}{
+Test & Model & \SmallBlock-day blocks & \LargeBlock-day blocks \\\midrule
+\input{generated/interval_rows.tex}}
+
+\subsection{Scenario spread is not sampling uncertainty}
+The dynamic scenario design perturbs wind magnitude and direction, each drag coefficient, thickness, a constant assumed current, and initial position and velocity. Full ranges are explicit in the implementation; these perturbations are independent bounded uniforms drawn per member, shared across the selected cases for comparable experiments, and fixed for that member through the path. A fixed offset applied to an entire trajectory is not independent per-stage noise. The range admits controlled what-if questions, not an inferred posterior distribution. Thickness and drag may covary in nature, currents have nontrivial space--time structure, and part of a wind bias could already be absorbed by a fitted model.
+
+At a given lead, normalize the mean of the member unit-position vectors to define the center. This avoids averaging numbers on opposite sides of the date line. A radial $q$-region is centered there with radius the $q$th empirical percentile of member WGS84 distances. Coverage is the fraction of observed endpoints within those radii on the declared selected sample, not the nominal fraction of ensemble members. A small radius can be too optimistic, while a wide radius can enclose positions with unhelpful precision. Reporting width with hits is more informative than coverage alone. Radial regions discard anisotropic structure; they do not describe route confidence.
+
+\ifnum\Supplementary=1
+The ensemble uses \EnsembleMembers\ members per case with a \ScenarioStep\ s RK4 cap. Aggregate coverage and one-at-a-time scenarios use \EnsembleCaseCount\ systematic cases spaced at least 72 h apart on the issue clock within each split. Outcome-selected cases are excluded from aggregate coverage unless selected independently by that rule. The campaigns are not pooled.
+\rtable{Observed endpoints enclosed by the ensemble member 90th-percentile radius at 72 h. Missing refers to primary ERA5 SIC.}{tab:coverage}{lrrrrr}{
+Test & Lead (h) & Hits/cases & SIC missing & Median radius (km) & Center error (km) \\\midrule
+\input{generated/coverage_rows.tex}}
+\fi
+
+\subsection{Keep uncertainty sources separate}
+GPS precision and issue lag affect starting conditions; offsets are not an instrument noise model. The bounded ARCO-ERA5 pilot separates temporal thinning from a comparison to WeatherBench~2 that also changes grid and preprocessing \cite{arco,wb2}. Step refinement measures discretization sensitivity, not model structure; omitted stresses, currents and slope do not enter that calculation. The date-block interval instead describes sampling variation of aggregate scores conditional on the experiment.
+\newpage
+
+\ifnum\Supplementary=1
+\section{What moves the scenario endpoints?}
+\reportfigure{uncertainty}{Split-specific median 90th-percentile radius and fraction of collocated endpoints enclosed. The dotted line is the 90th member percentile for reference; the uniform scenario draws do not imply a target hit rate.}{fig:uq}
+
+The one-at-a-time controls vary wind by factors $0.80$--$1.20$ and angles $\pm15^\circ$, drag by factors $0.75$--$1.25$, thickness by 0.65--1.60 m, and each east/north component of assumed current, initial position and velocity by $\pm0.08$ \si{\metre\per\second}, $\pm500$ m and $\pm0.04$ \si{\metre\per\second}, respectively. The outputs also include a 12 h thinning of the same archive and a step check against 60 s. Thinning is neither a new wind product nor a forecast. A constant current of \SI{0.08}{\metre\per\second} advects about 21 km in 72 h by simple speed--time scaling; drag and Coriolis modify this response in the dynamic model.
+
+\rtable{At 72 h, the larger of the tested settings' median WGS84 endpoint shifts from the nominal branch (km). Changing perturbation amplitudes can reorder the table.}{tab:sensitivity}{lrr}{
+Factor perturbed alone & MOSAiC & IceBird \\\midrule
+\input{generated/sensitivity_rows.tex}}
+
+An endpoint shift is not an error improvement. Prescribed current has substantial leverage in both selected samples, but the GPS endpoints do not identify those currents. The relatively small step shifts apply to these tested reference scenarios and do not preclude numerical instability in thinner or faster regimes (Figure~\ref{fig:verify}). The IceBird scenario sample retains the primary concentration support limitations. Large spread cannot repair mean errors or establish reliability.
+\newpage
+\fi
+
+\section{Interpretation, limits and next experiments}
+The benchmark provides a closed comparison on native-GPS-supported windows with later atmospheric reanalysis prescribed. Across 24--72 h, improvements or degradations should be stated relative to the matching persistence denominator, not as generic accuracy percentages. See Figure~\ref{fig:performance} for lead dependence, Table~\ref{tab:score} for absolute tail versus typical error, and Table~\ref{tab:boot} for block-length dependence. Physical complexity, numerical accuracy and external skill need not improve together. A wind-only fit may be useful in one campaign and not another without implying a change in any single force.
+
+The external evaluation's more restricted concentration support is important. Table~\ref{tab:cohort} counts cases with missing SIC separately. Initial air-launched deployment supports initial ice association; later ERA5 SIC, even when finite, cannot establish continued attachment. No score for IceBird should be interpreted as confirmed on-floe prediction throughout all scored windows. Large coastal residuals might be consistent with tides, currents, unresolved atmospheric gradients, topography or pack processes, but no current, local traction, deformation or attachment data here establish the explanation. The later MOSAiC result tests transfer in time, not out-of-buoy transfer.
+
+\textbf{Priorities.} First, collocate a documented independent concentration product with explicit coastal and pole masks and inspect deployment histories, retaining missingness rather than imputing zero. Second, add an observed or appropriately validated near-surface ocean velocity and evaluate whether an accompanying geostrophic-slope treatment is needed. Use the same case IDs for each addition; compare coverage losses as well as accuracy on the common subset. Third, construct an issue-time atmospheric forecast replay with equivalent initial states and spatial/temporal interpolation, then quantify how much atmospheric forecast error contributes relative to this retrospective benchmark. Finally, consider coupled mechanics only if spatial observations or arrays can test deformation and stress hypotheses. Stronger evidence needs new deployment groups and flight/drift histories, not additional overlapping windows alone.
+
+\section{Reproducibility and disclosure}
+The repository provides acquisition manifests, explicit UTC splits, verification tests, per-case scores and editable source. From a project Python environment with the figure dependencies, run:
+\begin{verbatim}
+python -m floecast.observations --download
+python scripts/acquire_era5.py --execute
+python scripts/verify_era5.py
+python -m pytest -q
+python -m floecast.experiment
+python -m floecast.uncertainty
+python -m floecast.satellite
+python scripts/build_report.py
+\end{verbatim}
+The final command validates the executed result manifest and common matrix, independently recomputes core score reductions from paired rows, and generates LaTeX rows, scalar macros and vector figures in \path{build/report/generated/}. It does not rerun the campaign trajectories and does not fill missing core scientific inputs with example values. The generated SHA-256 receipt links displayed products to input files. Dependencies and the optional scenario replay are documented alongside the scripts.
+
+\textbf{Data credit.} Contains modified Copernicus Climate Change Service information (2019--2020). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. The source-provider licences govern the respective data. \textbf{Disclosure.} AI-assisted development supported software implementation, data processing, verification tooling, documentation and visualization. The equations, sources, code and validation procedures are provided for independent verification.
+\newpage
+
+\ifnum\Supplementary=1
+\appendix
+\section{Exclusions and supplementary metric definitions}
+\rtable{First exclusion per nominal issue by split and count of accepted issues. Columns are ordered by screening stage. Unlike Table~\ref{tab:obs}, the unit is a candidate initialization, not a fix.}{tab:exclusions}{lrrrrrrr}{
+Split & No fix & Boundary & History & Future & Low SIC & No wind & Retained \\\midrule
+\input{generated/exclusion_rows.tex}}
+
+``No fix'' requires that the as-of search fail entirely or that the preceding fix be too old at target midnight; ``Boundary'' is a split-crossing history or target; ``History'' and ``Future'' refer to insufficient segment support. Low SIC is the retrospective probable-open classification. ``No wind'' counts otherwise eligible cases without full ERA5 wind collocation on the observed path. Unknown SIC is not one of the rejection columns (see Table~\ref{tab:cohort}). Counts cannot be added across stages to infer instrument uptime, and retained issues produce multiple scored rows.
+
+\rtable{Supplementary 72 h diagnostics. Endpoint mean, P90, mean absolute displacement-magnitude error (MADE), and mean along-track error are in km; wrapped heading RMSE is in degrees on supported headings only.}{tab:additional}{llrrrrr}{
+Test & Model & Mean & P90 & MADE & Along & Heading RMSE \\\midrule
+\input{generated/additional_rows.tex}}
+
+The smaller error statistic is not always the more informative one. MADE drops heading differences; comparing it with endpoint mean helps distinguish size mismatch from location mismatch. Along-track bias can average near zero when over- and undershoots cancel, so compare it with RMSE and tails rather than interpreting it alone. Endpoint mean is the mean absolute location distance, distinct from the root mean square of those distances. No scalar score fully describes path quality.
+\newpage
+\fi
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

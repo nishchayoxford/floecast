@@ -1,0 +1,28 @@
+FloeCast — derived research products
+
+Arctic basemap: Made with Natural Earth. Free vector and raster map data at naturalearthdata.com.
+Natural Earth publishes its vector and raster map data in the public domain: https://www.naturalearthdata.com/about/terms-of-use/
+Physical land and coastline archive version 4.1.0 (archive version files), scale 1:50 million:
+https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_land.zip
+  SHA-256 0b8e670cf80dce9cbebe2a193bc44ba5602758c22e1fa603980553646d7ff162
+https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_coastline.zip
+  SHA-256 640f805509b822f57f4840a2e18d9ff2412cf1cf6976124701c2789436166fde
+Clipped and reprojected into EPSG:3413 for the atlas; not a navigational chart.
+
+Observations (used to derive matched hindcast initialisations, tracks and verification):
+Bliss et al. (2022), Sea ice drift tracks from the Distributed Network of autonomous buoys deployed during the MOSAiC expedition 2019–2021, Arctic Data Center, https://doi.org/10.18739/A21N7XP19 (CC BY 4.0).
+Hendricks and Nicolaus (2021), IceBird beacon 2019C29, PANGAEA, https://doi.org/10.1594/PANGAEA.936083 (CC BY 4.0).
+Hendricks and Ricker (2019), IceBird beacon 2019C30, PANGAEA, https://doi.org/10.1594/PANGAEA.905709 (CC BY 4.0).
+Hendricks and Ricker (2019), IceBird beacon 2019C31, PANGAEA, https://doi.org/10.1594/PANGAEA.905710 (CC BY 4.0).
+The CC BY 4.0 license text is available at https://creativecommons.org/licenses/by/4.0/.
+
+WeatherBench 2 gridded ERA5: https://weatherbench2.readthedocs.io/en/latest/data-guide.html
+Forcing and collocated concentration products contain modified Copernicus Climate Change Service information (2019–2020). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+https://cds.climate.copernicus.eu/licences/licence-to-use-copernicus-products
+
+Optional post-hoc IceBird audit: EUMETSAT Ocean and Sea Ice Satellite Application Facility (OSI SAF),
+OSI-450-a1 daily sea ice concentration climate data record, 25 km, https://doi.org/10.15770/EUM_SAF_OSI_0023 (CC BY 4.0).
+Subset classifications and matched model summaries are derived; satellite coverage is not evidence of persistent beacon attachment.
+
+FloeCast: independent retrospective hindcast study by Nishchay Tiwari. Not for operation or navigation.
+Reproduction, provenance and software licence: https://github.com/nishchayoxford/floecast

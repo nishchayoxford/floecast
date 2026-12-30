@@ -1,0 +1,206 @@
+{
+  "calibrated_turn_deg": 22.41367103229785,
+  "calibrated_wind_factor": 0.01894811817859763,
+  "case_studies": {
+    "changing_wind": {
+      "buoy": "2019C31",
+      "case_id": "external_test-2019C31-2019-04-25",
+      "criterion": "Largest 6 h wind turn among 72 h calibrated-wind errors in the upper quartile, turning winds >= 2 m/s",
+      "errors_km": {
+        "dynamic": 11.352908336344065,
+        "persistence": 10.809979280318741,
+        "stationary": 12.23412352864184,
+        "wind_calibrated": 16.32172860520134,
+        "wind_reference": 17.64570584539252
+      },
+      "issue_utc": "2019-04-25T00:00:00+00:00",
+      "split": "external_test",
+      "wind_turn_deg": 157.76716632949396
+    },
+    "persistence_win": {
+      "buoy": "2019C29",
+      "case_id": "external_test-2019C29-2019-06-07",
+      "criterion": "Largest 72 h absolute persistence improvement over calibrated wind",
+      "errors_km": {
+        "dynamic": 154.5982434897226,
+        "persistence": 37.927271715365016,
+        "stationary": 157.5811662881017,
+        "wind_calibrated": 155.50226610008224,
+        "wind_reference": 155.35633371139383
+      },
+      "issue_utc": "2019-06-07T00:00:00+00:00",
+      "split": "external_test",
+      "wind_turn_deg": 29.69534249635774
+    },
+    "physical_win": {
+      "buoy": "2019C30",
+      "case_id": "external_test-2019C30-2019-05-31",
+      "criterion": "Largest 72 h absolute calibrated-wind improvement over persistence",
+      "errors_km": {
+        "dynamic": 44.87227683199278,
+        "persistence": 240.9998966116159,
+        "stationary": 45.53171839360807,
+        "wind_calibrated": 43.43653377687719,
+        "wind_reference": 42.91311593971079
+      },
+      "issue_utc": "2019-05-31T00:00:00+00:00",
+      "split": "external_test",
+      "wind_turn_deg": 63.130337661487374
+    }
+  },
+  "dynamic_parameters": {
+    "ca": 0.0012,
+    "cw": 0.0055,
+    "omega": 7.292115e-05,
+    "rho_air": 1.3,
+    "rho_ice": 917.0,
+    "rho_water": 1025.0,
+    "thickness_m": 1.0,
+    "turn_deg": 25.0,
+    "wind_factor": 0.02
+  },
+  "empirical_fit": {
+    "fit_count": 608,
+    "turn_deg": 22.41367103229785,
+    "wind_factor": 0.01894811817859763
+  },
+  "experiment_type": "Retrospective ERA5-forced hindcast (not operational)",
+  "horizons_h": [
+    6,
+    12,
+    24,
+    48,
+    72
+  ],
+  "independent_campaign_count": 2,
+  "inputs_sha256": {
+    "era5_wb2.npz": "1dd78167eb9ed691f4413c41792ace4303740b40644fc6acb791bf7e0cedd78d",
+    "observations.csv": "e79032454d8e422c9b1bc5f3b3a7ae18dc21ea9e255fa5dad7c1ecf258c5ba36",
+    "study.toml": "cc20861655ecf703e2e9b99828f0a07a592c236b6c6d6d1ecd7fe5d6b08bc295"
+  },
+  "models": [
+    "stationary",
+    "persistence",
+    "wind_reference",
+    "wind_calibrated",
+    "dynamic"
+  ],
+  "n_buoys": 12,
+  "n_heldout_cases": 592,
+  "n_initialisations": 1582,
+  "n_observations": 138291,
+  "n_valid_model_comparisons": 39550,
+  "outputs_sha256": {
+    "bootstrap.csv": "5ba594a20dd336a39eb8233adfb6612b700552ee289d7a0006ed2370a89e5011",
+    "cases.csv": "6231787ce50e7e85138ce758d8514959f18fafeeda303d9fa43d0f74f949fd07",
+    "metrics.csv": "6b56f3ed14db619831aecad40fa78b455e0f73500dd526254ee6d14e499add8c",
+    "paired.csv": "516c39a2c8e01150b503c61373483059ebbc4f2d27d5d723aa82ef35191f6364",
+    "regimes.csv": "0435b5116ac48b0396bfdc961625dd770e9e9a5830696c4b689f2717c7d730f2",
+    "trajectories.csv": "e58ceb95a70e329b64fa1270cf0e0d7b5e5cc65dd5ca9134e5d4ae7945a5451b"
+  },
+  "persistence_window_h": 6,
+  "reference_parameters": {
+    "ca": 0.0012,
+    "cw": 0.0055,
+    "omega": 7.292115e-05,
+    "rho_air": 1.3,
+    "rho_ice": 917.0,
+    "rho_water": 1025.0,
+    "thickness_m": 1.0,
+    "turn_deg": 25.0,
+    "wind_factor": 0.02
+  },
+  "selected_persistence_window_h": 6,
+  "settings": {
+    "direction_min_wind_ms": 2.0,
+    "dynamic_step_s": 120,
+    "empirical_step_s": 900,
+    "horizons_h": [
+      6,
+      12,
+      24,
+      48,
+      72
+    ],
+    "issue_hour_utc": 0,
+    "issue_stride_h": 24,
+    "max_asof_lag_min": 75,
+    "max_history_end_lag_min": 90,
+    "persistence_windows_h": [
+      6,
+      12,
+      24
+    ],
+    "random_seed": 578254,
+    "sic_low_threshold": 0.8,
+    "sic_open_threshold": 0.15,
+    "turn_positive": "clockwise from downwind"
+  },
+  "splits": {
+    "calibration": {
+      "n_buoys": 9,
+      "n_days": 88,
+      "n_initialisations": 608,
+      "n_observations": 57319,
+      "n_sic_missing": 0,
+      "rejections": {
+        "incomplete_future_segment": 124,
+        "incomplete_prior_history": 60,
+        "no_asof_fix": 7,
+        "probable_open": 0,
+        "split_boundary": 29,
+        "wind_unavailable": 0
+      }
+    },
+    "external_test": {
+      "n_buoys": 3,
+      "n_days": 77,
+      "n_initialisations": 225,
+      "n_observations": 6132,
+      "n_sic_missing": 204,
+      "rejections": {
+        "incomplete_future_segment": 14,
+        "incomplete_prior_history": 7,
+        "no_asof_fix": 2,
+        "probable_open": 0,
+        "split_boundary": 10,
+        "wind_unavailable": 0
+      }
+    },
+    "temporal_test": {
+      "n_buoys": 9,
+      "n_days": 57,
+      "n_initialisations": 367,
+      "n_observations": 37455,
+      "n_sic_missing": 0,
+      "rejections": {
+        "incomplete_future_segment": 64,
+        "incomplete_prior_history": 73,
+        "no_asof_fix": 12,
+        "probable_open": 0,
+        "split_boundary": 33,
+        "wind_unavailable": 0
+      }
+    },
+    "validation": {
+      "n_buoys": 9,
+      "n_days": 56,
+      "n_initialisations": 382,
+      "n_observations": 37385,
+      "n_sic_missing": 0,
+      "rejections": {
+        "incomplete_future_segment": 78,
+        "incomplete_prior_history": 40,
+        "no_asof_fix": 7,
+        "probable_open": 0,
+        "split_boundary": 33,
+        "wind_unavailable": 0
+      }
+    }
+  },
+  "validation_persistence_rmse_km": {
+    "6": 14.997757850272919,
+    "12": 15.770840338162541,
+    "24": 15.932587819548651
+  }
+}

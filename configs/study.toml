@@ -1,0 +1,43 @@
+# Analysis design fixed before running comparative hindcasts.
+[experiment]
+horizons_h = [6, 12, 24, 48, 72]
+issue_hour_utc = 0
+issue_stride_h = 24
+persistence_windows_h = [6, 12, 24]
+max_asof_lag_min = 75
+max_history_end_lag_min = 90
+dynamic_step_s = 120
+empirical_step_s = 900
+sic_open_threshold = 0.15
+sic_low_threshold = 0.80
+direction_min_wind_ms = 2.0
+turn_positive = "clockwise from downwind"
+random_seed = 578254
+
+[split.calibration]
+group = "mosaic"
+start = 2019-11-01T00:00:00Z
+stop = 2020-02-01T00:00:00Z
+
+[split.validation]
+group = "mosaic"
+start = 2020-02-01T00:00:00Z
+stop = 2020-04-01T00:00:00Z
+
+[split.temporal_test]
+group = "mosaic"
+start = 2020-04-01T00:00:00Z
+stop = 2020-06-01T00:00:00Z
+
+[split.external_test]
+group = "icebird"
+start = 2019-04-06T00:00:00Z
+stop = 2019-07-01T00:00:00Z
+
+[bootstrap]
+block_days = [7, 14]
+replicates = 1500
+
+[empirical]
+reference_wind_factor = 0.02
+reference_turn_deg = 25.0

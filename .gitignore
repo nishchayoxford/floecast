@@ -1,0 +1,26 @@
+# Private material and local evidence must never be published.
+/private/
+/.*/
+!/.github/
+/AGENTS.md
+
+# Local source data, caches and intermediate products.
+/data/raw/
+/data/cache/
+/data/processed/
+/results/cases.csv
+/results/paired.csv
+/results/trajectories.csv
+/results/uncertainty/ensembles.csv
+/.venv/
+/.uv-cache/
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
+/.coverage
+/build/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*

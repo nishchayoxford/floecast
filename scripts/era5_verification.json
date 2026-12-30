@@ -1,0 +1,182 @@
+{
+  "baseline": {
+    "attribution": "Contains modified Copernicus Climate Change Service information (2019\u20132020).",
+    "cadence_hours": 6,
+    "chunks": 471,
+    "coverage": [
+      {
+        "end_utc": "2019-07-04T00:00:00Z",
+        "n": 369,
+        "start_utc": "2019-04-03T00:00:00Z"
+      },
+      {
+        "end_utc": "2020-06-04T00:00:00Z",
+        "n": 877,
+        "start_utc": "2019-10-29T00:00:00Z"
+      }
+    ],
+    "field_stats": {
+      "sic": {
+        "exact_zero": 250234,
+        "finite": 3098802,
+        "missing": 1386798,
+        "raw_range": [
+          0.0,
+          1.0
+        ],
+        "roundoff_clipped": 0
+      },
+      "u10": {
+        "finite": 4485600,
+        "missing": 0,
+        "raw_range": [
+          -23.564332962036133,
+          24.28289031982422
+        ]
+      },
+      "v10": {
+        "finite": 4485600,
+        "missing": 0,
+        "raw_range": [
+          -29.69015121459961,
+          23.83799934387207
+        ]
+      }
+    },
+    "latitude": [
+      68.99999999999999,
+      90.0
+    ],
+    "licence_url": "https://storage.googleapis.com/weatherbench2/datasets/era5/LICENSE",
+    "longitude": [
+      0.0,
+      358.5
+    ],
+    "nonresponsibility": "Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+    "offline_replay": {
+      "arrays_equal": true,
+      "same_npz_sha256": true
+    },
+    "output_bytes": 35246004,
+    "output_sha256": "1dd78167eb9ed691f4413c41792ace4303740b40644fc6acb791bf7e0cedd78d",
+    "pole_sic_finite_fraction": 1.0,
+    "raw_bytes": 267210614,
+    "seam_probe": {
+      "lat": 86.25,
+      "lon": [
+        -0.75,
+        359.25
+      ],
+      "sic": 0.9810813367366795,
+      "time_utc": "2019-04-06T03:00:00Z",
+      "wind_en_m_s": [
+        0.1017507071955121,
+        -4.611229641762689
+      ]
+    },
+    "shape": [
+      1246,
+      15,
+      240
+    ],
+    "sic_finite_fraction": 0.6908333333333333,
+    "source": "https://storage.googleapis.com/weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr"
+  },
+  "hourly_pilot": {
+    "attribution": "Contains modified Copernicus Climate Change Service information (2019).",
+    "cadence_hours": 1,
+    "chunks": 75,
+    "coverage": [
+      {
+        "end_utc": "2019-04-07T00:00:00Z",
+        "n": 25,
+        "start_utc": "2019-04-06T00:00:00Z"
+      }
+    ],
+    "field_stats": {
+      "sic": {
+        "exact_zero": 0,
+        "finite": 1383175,
+        "missing": 92825,
+        "raw_range": [
+          0.18615049123764038,
+          1.0
+        ],
+        "roundoff_clipped": 0
+      },
+      "u10": {
+        "finite": 1476000,
+        "missing": 0,
+        "raw_range": [
+          -12.277790069580078,
+          11.899324417114258
+        ]
+      },
+      "v10": {
+        "finite": 1476000,
+        "missing": 0,
+        "raw_range": [
+          -15.269208908081055,
+          11.356398582458496
+        ]
+      }
+    },
+    "latitude": [
+      80.0,
+      90.0
+    ],
+    "licence_url": "https://cds.climate.copernicus.eu/licences/licence-to-use-copernicus-products",
+    "longitude": [
+      0.0,
+      359.75
+    ],
+    "nonresponsibility": "Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+    "output_bytes": 9252142,
+    "output_sha256": "04ecb2f95583877cef8c9d74c701bc19e5564e9afa737e754ad981d3d57af00f",
+    "pole_sic_finite_fraction": 1.0,
+    "raw_bytes": 174676141,
+    "shape": [
+      25,
+      41,
+      1440
+    ],
+    "sic_finite_fraction": 0.937110433604336,
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "sensitivity": {
+    "latitude_deg_n": [
+      81.125,
+      83.625,
+      86.125,
+      88.625
+    ],
+    "longitude_deg_e": {
+      "first": 0.875,
+      "last": 357.875,
+      "n": 120,
+      "step": 3
+    },
+    "matched_time_arco_vs_wb2_spatial_and_processing": {
+      "n_sic_common": 2030,
+      "n_sic_left_missing": 140,
+      "n_sic_right_missing": 370,
+      "n_wind": 2400,
+      "sic_rms_fraction": 0.010680291288039483,
+      "wind_vector_max_m_s": 3.8251152103403223,
+      "wind_vector_rms_m_s": 0.6243978772991184
+    },
+    "temporal_only_arco_hourly_vs_arco_thinned6h": {
+      "n_sic_common": 9040,
+      "n_sic_left_missing": 560,
+      "n_sic_right_missing": 560,
+      "n_wind": 9600,
+      "sic_rms_fraction": 0.001803652433765759,
+      "wind_vector_max_m_s": 3.843927882592187,
+      "wind_vector_rms_m_s": 0.42129370712418657
+    },
+    "time_range_utc": [
+      "2019-04-06T00:00:00Z",
+      "2019-04-07T00:00:00Z"
+    ]
+  }
+}
